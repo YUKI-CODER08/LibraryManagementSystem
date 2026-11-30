@@ -12,6 +12,7 @@ from .models import Book, BookAuthor, Author, Category
 from .forms import BookForm, AuthorForm, CategoryForm
 
 import os
+import mimetypes
 
 
 # ==========================================
@@ -732,4 +733,36 @@ def download_book_view(request, pk):
         content_type='application/pdf',
         as_attachment=True,
         filename=os.path.basename(book.pdf_file.name)
+    )
+# ==========================================
+# PUBLIC BOOK COVER
+# ==========================================
+
+def public_book_cover_view(request, pk):
+
+    book = get_object_or_404(
+        Book,
+        pk=pk,
+        status='published'
+    )
+
+    if not book.cover_image:
+        raise Http404("Book cover is not available.")
+
+    try:
+        file = book.cover_image.open('rb')
+
+    except (FileNotFoundError, OSError):
+        raise Http404("Book cover not found.")
+
+    # DETECT IMAGE TYPE AUTOMATICALLY
+
+    content_type, _ = mimetypes.guess_type(
+        book.cover_image.name
+    )
+
+    return FileResponse(
+        file,
+        content_type=content_type or 'application/octet-stream',
+        as_attachment=False
     )

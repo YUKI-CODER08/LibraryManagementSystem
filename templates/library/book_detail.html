@@ -279,10 +279,10 @@
                 <div class="col-md-4 text-center">
 
                     {% if book.cover_image %}
-                        <img src="{{ book.cover_image.url }}"
-                             alt="{{ book.title }}"
-                             class="book-cover">
-                    {% else %}
+    <img src="{% url 'public_book_cover' book.pk %}"
+         alt="{{ book.title }}"
+         class="book-cover">
+{% else %}
                         <div class="no-cover mx-auto">
                             <i class="fas fa-book"></i>
                         </div>

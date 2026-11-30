@@ -153,9 +153,11 @@ STORAGES = {
 
 # MEDIA FILES
 
-MEDIA_URL = 'media/'
+MEDIA_URL = '/media/'
 
-MEDIA_ROOT = BASE_DIR / 'media'
+MEDIA_ROOT = Path(
+    os.environ.get('RAILWAY_VOLUME_MOUNT_PATH', BASE_DIR / 'media')
+)
 
 
 # DEFAULT PRIMARY KEY

@@ -13,7 +13,11 @@ urlpatterns = [
     # PDF READING & DOWNLOAD
     path('book/<int:pk>/read/', views.read_book_view, name='read_book'),
     path('book/<int:pk>/download/', views.download_book_view, name='download_book'),
-
+    path(
+    'book/<int:pk>/cover/',
+    views.public_book_cover_view,
+    name='public_book_cover'
+),
     # BOOK MANAGEMENT
     path('books/', views.book_list_view, name='book_list'),
     path('books/add/', views.book_create_view, name='book_add'),

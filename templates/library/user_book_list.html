@@ -505,9 +505,9 @@
 
                         {% if book.cover_image %}
 
-                            <img src="{{ book.cover_image.url }}"
-                                 class="book-cover"
-                                 alt="{{ book.title }}">
+                            <img src="{% url 'public_book_cover' book.pk %}"
+     class="book-cover"
+     alt="{{ book.title }}">
 
                         {% else %}
 
