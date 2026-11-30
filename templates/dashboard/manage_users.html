@@ -1,0 +1,1137 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Manage Users | Digital Library</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #263449;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #102b50;
+            color: white;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            padding-left: 12px;
+        }
+
+        .brand i {
+            color: #55aaff;
+            margin-right: 8px;
+        }
+
+        .menu-label {
+            color: #91a7c4;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 0 12px;
+            margin: 25px 0 12px;
+            letter-spacing: 1px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            text-decoration: none;
+            color: #c8d5e7;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2879d9;
+            color: white;
+        }
+
+        .sidebar a i {
+            width: 18px;
+        }
+
+        .logout-link {
+            color: #ffb6b6 !important;
+            margin-top: 20px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 25px;
+            font-weight: bold;
+            color: #18365d;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .admin-avatar {
+            width: 42px;
+            height: 42px;
+            background: #2879d9;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* STATISTICS */
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+            height: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .stat-card h6 {
+            color: #8492a6;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card h3 {
+            color: #18365d;
+            font-size: 29px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .stat-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 22px;
+        }
+
+        .icon-blue {
+            background: #e5f0ff;
+            color: #2879d9;
+        }
+
+        .icon-green {
+            background: #e2f8ed;
+            color: #24a46b;
+        }
+
+        .icon-orange {
+            background: #fff1df;
+            color: #ef9b32;
+        }
+
+        /* CONTENT CARD */
+
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-top: 30px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+        }
+
+        .content-card h5 {
+            color: #18365d;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .search-box input {
+            max-width: 350px;
+            padding: 11px;
+            border: 1px solid #d5dfeb;
+            border-radius: 7px;
+        }
+
+        .btn-search {
+            background: #315b9a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 7px;
+        }
+
+        .btn-search:hover {
+            background: #244778;
+            color: white;
+        }
+
+        /* TABLE */
+
+        .table {
+            vertical-align: middle;
+        }
+
+        .table th {
+            color: #8492a6;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 14px;
+            background: #f8faff;
+            white-space: nowrap;
+        }
+
+        .table td {
+            padding: 15px 14px;
+            font-size: 13px;
+            color: #53647a;
+        }
+
+        .status-active {
+            background: #e2f8ed;
+            color: #24a46b;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-inactive {
+            background: #ffe6e6;
+            color: #dc3545;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .btn-activate {
+            background: #24a46b;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .btn-deactivate {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        .btn-activate:hover,
+        .btn-deactivate:hover {
+            opacity: 0.85;
+            color: white;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #9aa8b8;
+            padding: 30px;
+        }
+
+        /* CONFIRMATION MODAL */
+
+        .custom-modal {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(16, 43, 80, 0.55);
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .modal-box {
+            background: white;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+            animation: modalShow 0.25s ease;
+        }
+
+        .modal-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 27px;
+            margin: 0 auto 18px;
+        }
+
+        .modal-icon.warning {
+            background: #fff1df;
+            color: #ef9b32;
+        }
+
+        .modal-icon.success {
+            background: #e2f8ed;
+            color: #24a46b;
+        }
+
+        .modal-box h4 {
+            color: #18365d;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .modal-box p {
+            color: #8492a6;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-cancel {
+            background: #eef3f9;
+            color: #53647a;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 7px;
+        }
+
+        .btn-confirm {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 22px;
+            border-radius: 7px;
+        }
+
+        .btn-confirm.activate {
+            background: #24a46b;
+        }
+
+        .btn-cancel:hover {
+            background: #dce8f5;
+        }
+
+        .btn-confirm:hover {
+            opacity: 0.85;
+        }
+
+        @keyframes modalShow {
+            from {
+                opacity: 0;
+                transform: translateY(15px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* DJANGO MESSAGE TOAST */
+
+        .toast-container-custom {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 100000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .custom-toast {
+            min-width: 300px;
+            max-width: 380px;
+            background: white;
+            padding: 16px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: toastShow 0.3s ease;
+        }
+
+        .custom-toast.success {
+            border-left: 5px solid #24a46b;
+        }
+
+        .custom-toast.error {
+            border-left: 5px solid #dc3545;
+        }
+
+        .toast-icon {
+            font-size: 21px;
+        }
+
+        .custom-toast.success .toast-icon {
+            color: #24a46b;
+        }
+
+        .custom-toast.error .toast-icon {
+            color: #dc3545;
+        }
+
+        .toast-text {
+            flex: 1;
+            font-size: 14px;
+            color: #53647a;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #8492a6;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        @keyframes toastShow {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                width: 70px;
+                padding: 20px 8px;
+            }
+
+            .brand {
+                font-size: 0;
+                padding-left: 14px;
+            }
+
+            .brand i {
+                font-size: 22px;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                font-size: 0;
+            }
+
+            .sidebar a i {
+                font-size: 18px;
+            }
+
+            .menu-label {
+                font-size: 0;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                padding: 20px 12px;
+            }
+
+            .topbar h2 {
+                font-size: 19px;
+            }
+
+            .admin-info span {
+                display: none;
+            }
+
+            .search-box {
+                flex-wrap: wrap;
+            }
+
+            .search-box input {
+                max-width: 100%;
+                width: 100%;
+            }
+
+            .toast-container-custom {
+                left: 80px;
+                right: 10px;
+                top: 10px;
+            }
+
+            .custom-toast {
+                min-width: auto;
+                width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- DJANGO MESSAGE TOAST -->
+
+{% if messages %}
+<div class="toast-container-custom">
+
+    {% for message in messages %}
+
+    <div class="custom-toast {% if message.tags == 'success' %}success{% else %}error{% endif %}">
+
+        <div class="toast-icon">
+
+            {% if message.tags == 'success' %}
+                <i class="fas fa-circle-check"></i>
+            {% else %}
+                <i class="fas fa-circle-exclamation"></i>
+            {% endif %}
+
+        </div>
+
+        <div class="toast-text">
+            {{ message }}
+        </div>
+
+        <button type="button"
+                class="toast-close"
+                onclick="this.parentElement.remove()">
+            <i class="fas fa-times"></i>
+        </button>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+{% endif %}
+
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <i class="fas fa-book-open"></i>
+        Digital Library
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <a href="{% url 'admin_dashboard' %}">
+        <i class="fas fa-chart-pie"></i>
+        Dashboard
+    </a>
+
+    <a href="{% url 'book_list' %}">
+        <i class="fas fa-book"></i>
+        Manage Books
+    </a>
+
+    <a href="{% url 'author_list' %}">
+        <i class="fas fa-user-pen"></i>
+        Manage Authors
+    </a>
+
+    <a href="{% url 'category_list' %}">
+        <i class="fas fa-layer-group"></i>
+        Manage Categories
+    </a>
+
+    <a href="{% url 'manage_users' %}" class="active">
+        <i class="fas fa-users"></i>
+        Manage Users
+    </a>
+
+    <div class="menu-label">ACTIVITY MANAGEMENT</div>
+
+<a href="{% url 'reading_history' %}">
+        <i class="fas fa-book-reader"></i>
+        Reading History
+    </a>
+
+   <a href="{% url 'download_history' %}">
+        <i class="fas fa-download"></i>
+        Download History
+    </a>
+
+<a href="{% url 'login_history' %}">        <i class="fas fa-right-to-bracket"></i>
+        Login History
+    </a>
+
+<a href="{% url 'activity_logs' %}">         <i class="fas fa-clock-rotate-left"></i>
+        Activity Logs
+    </a>
+
+    <div class="menu-label">ACCOUNT</div>
+
+    <a href="{% url 'home' %}">
+        <i class="fas fa-house"></i>
+        Visit Website
+    </a>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+
+        <button type="submit"
+                class="logout-link"
+                style="background:none; border:none; width:100%; text-align:left; cursor:pointer; display:flex; align-items:center; gap:13px; padding:13px 14px; font-size:14px;">
+
+            <i class="fas fa-sign-out-alt" style="width:18px;"></i>
+            Logout
+
+        </button>
+    </form>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+    <div class="topbar">
+
+        <h2>Manage Users</h2>
+
+        <div class="admin-info">
+
+            <div class="admin-avatar">
+                <i class="fas fa-user-shield"></i>
+            </div>
+
+            <div>
+                <strong>{{ request.user.username }}</strong>
+
+                <div style="font-size: 12px; color: #8492a6;">
+                    Administrator
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="mb-4">
+
+        <h3 style="color:#18365d; font-weight:bold;">
+            User Management
+        </h3>
+
+        <p style="color:#8492a6;">
+            View and manage registered library users.
+        </p>
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="row g-4">
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="stat-card">
+
+                <div>
+                    <h6>Total Users</h6>
+                    <h3>{{ total_users }}</h3>
+                </div>
+
+                <div class="stat-icon icon-blue">
+                    <i class="fas fa-users"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="stat-card">
+
+                <div>
+                    <h6>Active Users</h6>
+                    <h3>{{ active_users }}</h3>
+                </div>
+
+                <div class="stat-icon icon-green">
+                    <i class="fas fa-user-check"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="stat-card">
+
+                <div>
+                    <h6>Inactive Users</h6>
+                    <h3>{{ inactive_users }}</h3>
+                </div>
+
+                <div class="stat-icon icon-orange">
+                    <i class="fas fa-user-slash"></i>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- USERS TABLE -->
+
+    <div class="content-card">
+
+        <h5>
+            <i class="fas fa-users me-2"></i>
+            Registered Users
+        </h5>
+
+
+        <!-- SEARCH -->
+
+        <form method="GET" class="search-box">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search username, name or email..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit" class="btn-search">
+
+                <i class="fas fa-search me-1"></i>
+                Search
+
+            </button>
+
+            <a href="{% url 'manage_users' %}"
+               class="btn btn-light border"
+               style="padding:10px 18px; border-radius:7px;">
+
+                Reset
+
+            </a>
+
+        </form>
+
+
+        <!-- TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table table-hover">
+
+                <thead>
+
+                    <tr>
+                        <th>NO.</th>
+                        <th>USERNAME</th>
+                        <th>FULL NAME</th>
+                        <th>EMAIL</th>
+                        <th>DATE JOINED</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for user in users %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            <strong>{{ user.username }}</strong>
+                        </td>
+
+                        <td>
+
+                            {% if user.first_name or user.last_name %}
+                                {{ user.first_name }} {{ user.last_name }}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+                            {{ user.email|default:"-" }}
+                        </td>
+
+                        <td>
+                            {{ user.date_joined|date:"d M Y" }}
+                        </td>
+
+                        <td>
+
+                            {% if user.is_active %}
+
+                                <span class="status-active">
+                                    Active
+                                </span>
+
+                            {% else %}
+
+                                <span class="status-inactive">
+                                    Inactive
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td>
+
+                            {% if user.is_staff %}
+
+                                <span class="text-muted">
+                                    Admin Account
+                                </span>
+
+                            {% elif user == request.user %}
+
+                                <span class="text-muted">
+                                    Current Account
+                                </span>
+
+                            {% else %}
+
+                                <form method="POST"
+                                      action="{% url 'toggle_user_status' user.id %}"
+                                      class="status-form"
+                                      data-username="{{ user.username }}"
+                                      data-status="{% if user.is_active %}deactivate{% else %}activate{% endif %}">
+
+                                    {% csrf_token %}
+
+                                    {% if user.is_active %}
+
+                                        <button type="button"
+                                                class="btn-deactivate"
+                                                onclick="showStatusModal(this)">
+
+                                            <i class="fas fa-user-slash me-1"></i>
+                                            Deactivate
+
+                                        </button>
+
+                                    {% else %}
+
+                                        <button type="button"
+                                                class="btn-activate"
+                                                onclick="showStatusModal(this)">
+
+                                            <i class="fas fa-user-check me-1"></i>
+                                            Activate
+
+                                        </button>
+
+                                    {% endif %}
+
+                                </form>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7" class="empty-message">
+
+                            <i class="fas fa-users fa-2x mb-2 d-block"></i>
+
+                            No users found.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <p class="text-center mt-4"
+       style="color:#9aa8b8; font-size:12px;">
+
+        © 2026 Digital Library Management System
+
+    </p>
+
+</main>
+
+
+<!-- CONFIRMATION MODAL -->
+
+<div class="custom-modal" id="statusModal">
+
+    <div class="modal-box">
+
+        <div class="modal-icon warning" id="modalIcon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+
+        <h4 id="modalTitle">
+            Confirm Action
+        </h4>
+
+        <p id="modalMessage">
+            Are you sure you want to continue?
+        </p>
+
+        <div class="modal-actions">
+
+            <button type="button"
+                    class="btn-cancel"
+                    onclick="closeStatusModal()">
+
+                Cancel
+
+            </button>
+
+            <button type="button"
+                    class="btn-confirm"
+                    id="confirmButton"
+                    onclick="confirmStatusChange()">
+
+                Confirm
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+    let selectedForm = null;
+
+
+    // OPEN MODAL
+
+    function showStatusModal(button) {
+
+        selectedForm = button.closest('.status-form');
+
+        const username = selectedForm.dataset.username;
+        const status = selectedForm.dataset.status;
+
+        const modal = document.getElementById('statusModal');
+        const icon = document.getElementById('modalIcon');
+        const title = document.getElementById('modalTitle');
+        const message = document.getElementById('modalMessage');
+        const confirmButton = document.getElementById('confirmButton');
+
+
+        if (status === 'deactivate') {
+
+            icon.className = 'modal-icon warning';
+
+            icon.innerHTML =
+                '<i class="fas fa-user-slash"></i>';
+
+            title.textContent = 'Deactivate Account?';
+
+            message.textContent =
+                'Are you sure you want to deactivate ' +
+                username + '\'s account?';
+
+            confirmButton.textContent = 'Deactivate';
+
+            confirmButton.className = 'btn-confirm';
+
+        } else {
+
+            icon.className = 'modal-icon success';
+
+            icon.innerHTML =
+                '<i class="fas fa-user-check"></i>';
+
+            title.textContent = 'Activate Account?';
+
+            message.textContent =
+                'Are you sure you want to activate ' +
+                username + '\'s account?';
+
+            confirmButton.textContent = 'Activate';
+
+            confirmButton.className =
+                'btn-confirm activate';
+
+        }
+
+        modal.style.display = 'flex';
+
+    }
+
+
+    // CLOSE MODAL
+
+    function closeStatusModal() {
+
+        document.getElementById('statusModal').style.display = 'none';
+
+        selectedForm = null;
+
+    }
+
+
+    // CONFIRM ACTION
+
+    function confirmStatusChange() {
+
+        if (selectedForm) {
+
+            selectedForm.submit();
+
+        }
+
+    }
+
+
+    // CLICK OUTSIDE TO CLOSE
+
+    document.getElementById('statusModal').addEventListener(
+        'click',
+        function(event) {
+
+            if (event.target === this) {
+
+                closeStatusModal();
+
+            }
+
+        }
+    );
+
+
+    // AUTO HIDE DJANGO MESSAGES
+
+    setTimeout(function() {
+
+        document.querySelectorAll('.custom-toast').forEach(function(toast) {
+
+            toast.style.transition = '0.4s';
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateX(30px)';
+
+            setTimeout(function() {
+                toast.remove();
+            }, 400);
+
+        });
+
+    }, 4000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Download History | Digital Library</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #263449;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100vh;
+            padding: 25px 15px;
+            background: #102b50;
+            overflow-y: auto;
+        }
+
+        .sidebar-brand {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            padding-bottom: 25px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .sidebar-brand i {
+            color: #55aaff;
+        }
+
+        .menu-title {
+            color: #8298b5;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 20px 10px 10px;
+        }
+
+        .sidebar-menu a,
+        .sidebar-bottom a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            margin-bottom: 5px;
+            color: #c8d5e7;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 9px;
+            transition: 0.3s;
+        }
+
+        .sidebar-menu a i,
+        .sidebar-bottom a i {
+            width: 18px;
+            text-align: center;
+        }
+
+        .sidebar-menu a:hover,
+        .sidebar-menu a.active,
+        .sidebar-bottom a:hover {
+            background: #2879d9;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            padding-top: 15px;
+        }
+
+        .sidebar-bottom .logout-link {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #ff9eae;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            font-size: 14px;
+            border-radius: 9px;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .sidebar-bottom .logout-link:hover {
+            background: #8b354a;
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            min-height: 100vh;
+            padding: 40px 5%;
+        }
+
+        .page-title {
+            color: #243b64;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .page-description {
+            color: #7b8798;
+            margin-bottom: 30px;
+        }
+
+        /* SUMMARY CARD */
+        .summary-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .summary-icon {
+            width: 55px;
+            height: 55px;
+            background: #e5f0ff;
+            color: #315b9a;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+        }
+
+        .summary-card h3 {
+            color: #243b64;
+            font-size: 25px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .summary-card p {
+            color: #7b8798;
+            margin: 0;
+            font-size: 14px;
+        }
+
+        /* HISTORY TABLE */
+        .history-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
+
+        .history-card h5 {
+            color: #243b64;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .table th {
+            background: #f1f5fb;
+            color: #243b64;
+            font-size: 13px;
+            padding: 15px;
+            white-space: nowrap;
+        }
+
+        .table td {
+            color: #526174;
+            font-size: 14px;
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .book-icon {
+            color: #315b9a;
+            margin-right: 8px;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 45px 15px;
+            color: #8290a3;
+        }
+
+        .empty-message i {
+            font-size: 45px;
+            color: #b7c6d9;
+            margin-bottom: 15px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 576px) {
+            .sidebar {
+                width: 70px;
+                padding: 25px 8px;
+            }
+
+            .sidebar-brand {
+                font-size: 0;
+            }
+
+            .sidebar-brand i {
+                font-size: 22px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .sidebar-menu a,
+            .sidebar-bottom a,
+            .sidebar-bottom .logout-link {
+                justify-content: center;
+                padding: 13px 5px;
+            }
+
+            .sidebar-menu a span,
+            .sidebar-bottom a span,
+            .sidebar-bottom .logout-link span {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                width: calc(100% - 70px);
+                padding: 25px 20px;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+
+            .history-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <div class="sidebar-brand">
+            <i class="fas fa-book-open me-2"></i>Digital Library
+        </div>
+
+        <div class="sidebar-menu">
+
+            <div class="menu-title">MAIN MENU</div>
+
+            <a href="{% url 'user_dashboard' %}">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="{% url 'user_book_list' %}">
+                <i class="fas fa-book"></i>
+                <span>Browse Books</span>
+            </a>
+
+            <a href="{% url 'user_reading_history' %}">
+                <i class="fas fa-book-reader"></i>
+                <span>Reading History</span>
+            </a>
+
+            <!-- DOWNLOAD HISTORY ACTIVE -->
+            <a href="{% url 'user_download_history' %}" class="active">
+                <i class="fas fa-download"></i>
+                <span>Download History</span>
+            </a>
+
+            <a href="{% url 'user_profile' %}">
+                <i class="fas fa-user"></i>
+                <span>My Profile</span>
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="menu-title">ACCOUNT</div>
+
+            <a href="{% url 'home' %}">
+                <i class="fas fa-home"></i>
+                <span>Home Page</span>
+            </a>
+
+            <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit"
+                    class="logout-link"
+                    style="width:100%; background:none; border:none;
+                           text-align:left; cursor:pointer;
+                           display:flex; align-items:center; gap:13px;
+                           padding:13px 14px; border-radius:9px;
+                           font-size:14px;">
+                <i class="fas fa-sign-out-alt" style="width:20px;"></i>
+                Logout
+            </button>
+        </form>
+
+        </div>
+    </div>
+
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <h2 class="page-title">
+            <i class="fas fa-download me-2"></i>Download History
+        </h2>
+
+        <p class="page-description">
+            View all the books you have downloaded from the library.
+        </p>
+
+
+        <!-- SUMMARY CARD -->
+        <div class="summary-card">
+
+            <div class="summary-icon">
+                <i class="fas fa-download"></i>
+            </div>
+
+            <div>
+                <h3>{{ total_download }}</h3>
+                <p>Total Downloads</p>
+            </div>
+
+        </div>
+
+
+        <!-- DOWNLOAD HISTORY TABLE -->
+        <div class="history-card">
+
+            <h5>
+                <i class="fas fa-history me-2"></i>My Download Records
+            </h5>
+
+            {% if download_histories %}
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Book Title</th>
+                                <th>Author</th>
+                                <th>Downloaded Date</th>
+                                <th>Downloaded Time</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            {% for item in download_histories %}
+
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+
+                                <td>
+                                    <i class="fas fa-book book-icon"></i>
+                                    {{ item.book.title }}
+                                </td>
+
+                                <td>
+                                    {% for author in item.book.authors.all %}
+                                        {{ author.name }}{% if not forloop.last %}, {% endif %}
+                                    {% empty %}
+                                        Unknown
+                                    {% endfor %}
+                                </td>
+
+                                <td>
+                                    {{ item.downloaded_at|date:"d M Y" }}
+                                </td>
+
+                                <td>
+                                    {{ item.downloaded_at|date:"h:i A" }}
+                                </td>
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-message">
+                    <i class="fas fa-folder-open d-block"></i>
+
+                    <h5>No Download History Yet</h5>
+
+                    <p>You haven't downloaded any books yet.</p>
+
+                    <a href="{% url 'user_book_list' %}" class="btn btn-primary mt-2">
+                        <i class="fas fa-book me-1"></i>
+                        Browse Books
+                    </a>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Activity Logs | Digital Library</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #263449;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            background: #102b50;
+            padding: 25px 15px;
+            overflow-y: auto;
+            z-index: 1000;
+        }
+
+        .brand {
+            color: white;
+            font-size: 21px;
+            font-weight: bold;
+            margin-bottom: 35px;
+        }
+
+        .brand i {
+            color: #55aaff;
+            margin-right: 8px;
+        }
+
+        .menu-label {
+            color: #91a7c4;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin: 25px 0 10px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            color: #c8d5e7;
+            text-decoration: none;
+            font-size: 14px;
+            border-radius: 9px;
+            margin-bottom: 5px;
+            transition: 0.2s;
+        }
+
+        .sidebar a i {
+            width: 18px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2879d9;
+            color: white;
+        }
+
+        .logout-link {
+            color: #ffb6b6;
+        }
+
+        .logout-link:hover {
+            color: white;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            min-height: 100vh;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .topbar h2 {
+            color: #18365d;
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .page-description {
+            color: #8492a6;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #2879d9;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        /* STAT CARDS */
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 13px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            height: 100%;
+        }
+
+        .stat-card .icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 25px;
+            font-weight: bold;
+            margin: 0 0 5px;
+            color: #18365d;
+        }
+
+        .stat-card p {
+            color: #8492a6;
+            font-size: 13px;
+            margin: 0;
+        }
+
+        .blue-icon {
+            background: #e6f1ff;
+            color: #2879d9;
+        }
+
+        .green-icon {
+            background: #e4f8ec;
+            color: #20a45b;
+        }
+
+        .orange-icon {
+            background: #fff2df;
+            color: #e69a25;
+        }
+
+        .red-icon {
+            background: #ffe8e8;
+            color: #dc3545;
+        }
+
+        /* TABLE */
+
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 13px;
+            margin-top: 30px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+        }
+
+        .content-card h5 {
+            color: #18365d;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .table th {
+            background: #f8faff;
+            color: #8492a6;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 15px;
+            white-space: nowrap;
+        }
+
+        .table td {
+            font-size: 13px;
+            padding: 15px;
+            vertical-align: middle;
+        }
+
+        .action-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: capitalize;
+        }
+
+        .badge-login {
+            background: #e6f1ff;
+            color: #2879d9;
+        }
+
+        .badge-logout {
+            background: #f0eaff;
+            color: #7651c9;
+        }
+
+        .badge-create {
+            background: #e4f8ec;
+            color: #168447;
+        }
+
+        .badge-update {
+            background: #fff2df;
+            color: #c17a12;
+        }
+
+        .badge-delete {
+            background: #ffe8e8;
+            color: #dc3545;
+        }
+
+        .badge-download {
+            background: #e0f7fa;
+            color: #00838f;
+        }
+
+        .badge-read {
+            background: #fce4ec;
+            color: #c2185b;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 10px;
+            color: #8492a6;
+        }
+
+        .empty-state i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        footer {
+            text-align: center;
+            color: #8492a6;
+            font-size: 12px;
+            margin-top: 40px;
+        }
+
+        /* TOAST */
+
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 2000;
+        }
+
+        .custom-toast {
+            background: white;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+            min-width: 280px;
+            font-size: 14px;
+            border-left: 4px solid #20a45b;
+        }
+
+        .custom-toast.error {
+            border-left-color: #dc3545;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                width: 70px;
+                padding: 25px 10px;
+            }
+
+            .brand {
+                font-size: 0;
+                text-align: center;
+            }
+
+            .brand i {
+                font-size: 23px;
+                margin: 0;
+            }
+
+            .menu-label {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 13px 5px;
+                font-size: 0;
+            }
+
+            .sidebar a i {
+                font-size: 17px;
+                margin: 0;
+            }
+
+            .sidebar form button {
+                justify-content: center;
+                font-size: 0 !important;
+            }
+
+            .sidebar form button i {
+                font-size: 17px;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                padding: 20px 12px;
+            }
+
+            .topbar h2 {
+                font-size: 20px;
+            }
+
+            .user-info span {
+                display: none;
+            }
+
+            .content-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <i class="fas fa-book-open"></i>
+        Digital Library
+    </div>
+
+    <div class="menu-label">MAIN MENU</div>
+
+    <a href="{% url 'admin_dashboard' %}">
+        <i class="fas fa-chart-pie"></i> Dashboard
+    </a>
+
+    <a href="{% url 'book_list' %}">
+        <i class="fas fa-book"></i> Manage Books
+    </a>
+
+    <a href="{% url 'author_list' %}">
+        <i class="fas fa-user-pen"></i> Manage Authors
+    </a>
+
+    <a href="{% url 'category_list' %}">
+        <i class="fas fa-layer-group"></i> Manage Categories
+    </a>
+
+    <a href="{% url 'manage_users' %}">
+        <i class="fas fa-users"></i> Manage Users
+    </a>
+
+    <div class="menu-label">ACTIVITY MANAGEMENT</div>
+
+    <a href="{% url 'reading_history' %}">
+        <i class="fas fa-book-reader"></i> Reading History
+    </a>
+
+    <a href="{% url 'download_history' %}">
+        <i class="fas fa-download"></i> Download History
+    </a>
+
+    <a href="{% url 'login_history' %}">
+        <i class="fas fa-right-to-bracket"></i> Login History
+    </a>
+
+    <a href="{% url 'activity_logs' %}" class="active">
+        <i class="fas fa-clock-rotate-left"></i> Activity Logs
+    </a>
+
+    <div class="menu-label">ACCOUNT</div>
+
+    <a href="{% url 'home' %}">
+        <i class="fas fa-house"></i> Visit Website
+    </a>
+
+    <form method="POST" action="{% url 'logout' %}">
+        {% csrf_token %}
+
+        <button type="submit"
+                class="logout-link"
+                style="background:none; border:none; width:100%; text-align:left; cursor:pointer; display:flex; align-items:center; gap:13px; padding:13px 14px; font-size:14px;">
+
+            <i class="fas fa-sign-out-alt" style="width:18px;"></i>
+            Logout
+
+        </button>
+    </form>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main-content">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <div>
+            <h2>Activity Logs</h2>
+
+            <p class="page-description">
+                Monitor all activities performed in the Digital Library.
+            </p>
+        </div>
+
+        <div class="user-info">
+
+            <div class="avatar">
+                <i class="fas fa-user-shield"></i>
+            </div>
+
+            <span>{{ request.user.username }}</span>
+
+        </div>
+
+    </div>
+
+
+    <!-- STAT CARDS -->
+
+    <div class="row g-4">
+
+        <div class="col-md-3">
+            <div class="stat-card">
+
+                <div class="icon blue-icon">
+                    <i class="fas fa-list"></i>
+                </div>
+
+                <h3>{{ total_activities }}</h3>
+                <p>Total Activities</p>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+
+                <div class="icon green-icon">
+                    <i class="fas fa-right-to-bracket"></i>
+                </div>
+
+                <h3>{{ login_activities }}</h3>
+                <p>Login Activities</p>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+
+                <div class="icon orange-icon">
+                    <i class="fas fa-pen"></i>
+                </div>
+
+                <h3>{{ create_activities }}</h3>
+                <p>Create Activities</p>
+
+            </div>
+        </div>
+
+
+        <div class="col-md-3">
+            <div class="stat-card">
+
+                <div class="icon red-icon">
+                    <i class="fas fa-trash"></i>
+                </div>
+
+                <h3>{{ delete_activities }}</h3>
+                <p>Delete Activities</p>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ACTIVITY TABLE -->
+
+    <div class="content-card">
+
+        <h5>
+            <i class="fas fa-clock-rotate-left me-2"></i>
+            All Activity Records
+        </h5>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>NO.</th>
+                        <th>USERNAME</th>
+                        <th>ACTION</th>
+                        <th>DESCRIPTION</th>
+                        <th>IP ADDRESS</th>
+                        <th>DATE</th>
+                        <th>TIME</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for activity in activities %}
+
+                    <tr>
+
+                        <td>{{ forloop.counter }}</td>
+
+                        <td>
+                            <i class="fas fa-user-circle me-2 text-secondary"></i>
+
+                            {% if activity.user %}
+                                {{ activity.user.username }}
+                            {% else %}
+                                Unknown User
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <span class="action-badge badge-{{ activity.action }}">
+                                {{ activity.get_action_display }}
+                            </span>
+
+                        </td>
+
+                        <td>
+                            {{ activity.description }}
+                        </td>
+
+                        <td>
+                            {{ activity.ip_address|default:"N/A" }}
+                        </td>
+
+                        <td>
+                            {{ activity.created_at|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            {{ activity.created_at|date:"h:i A" }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7">
+
+                            <div class="empty-state">
+                                <i class="fas fa-clock-rotate-left"></i>
+
+                                <p>No activity records found.</p>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        © 2026 Digital Library Management System. All Rights Reserved.
+    </footer>
+
+</main>
+
+
+<!-- TOAST MESSAGES -->
+
+<div class="toast-container">
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="custom-toast {% if message.tags == 'error' %}error{% endif %}">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+</div>
+
+
+<script>
+    setTimeout(function () {
+
+        document.querySelectorAll('.custom-toast').forEach(function (toast) {
+
+            toast.style.transition = '0.5s';
+            toast.style.opacity = '0';
+
+            setTimeout(function () {
+                toast.remove();
+            }, 500);
+
+        });
+
+    }, 3000);
+</script>
+
+</body>
+</html>

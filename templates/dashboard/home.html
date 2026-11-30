@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Digital Library</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fc;
+            color: #263449;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #102b50;
+            padding: 16px 7%;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .navbar-brand i {
+            color: #55aaff;
+        }
+
+        .nav-link {
+            color: #dce8f7 !important;
+            margin: 0 8px;
+        }
+
+        .nav-link:hover {
+            color: #55aaff !important;
+        }
+
+        .nav-btn {
+            background: #2879d9;
+            color: white !important;
+            padding: 9px 18px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .nav-btn:hover {
+            background: #1c62b5;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(
+                120deg,
+                #102b50,
+                #245b96
+            );
+
+            color: white;
+            padding: 85px 20px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #dce8f7;
+            font-size: 17px;
+            margin-bottom: 30px;
+        }
+
+        .hero-search {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 7px;
+            border-radius: 10px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .hero-search input {
+            border: none;
+            outline: none;
+            box-shadow: none !important;
+            padding: 12px;
+        }
+
+        .hero-search button {
+            background: #2879d9;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 7px;
+        }
+
+        .hero-search button:hover {
+            background: #1c62b5;
+        }
+
+        /* GENERAL SECTION */
+
+        .section {
+            padding: 65px 7%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            color: #18365d;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .section-title p {
+            color: #758399;
+            margin-top: 10px;
+        }
+
+        /* CATEGORY */
+
+        .category-card {
+            display: block;
+            text-align: center;
+            background: white;
+            padding: 28px 15px;
+            border-radius: 12px;
+            text-decoration: none;
+            color: #18365d;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            height: 100%;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+            background: #eaf3ff;
+            color: #2879d9;
+        }
+
+        .category-card.active {
+            background: #eaf3ff;
+            border: 2px solid #2879d9;
+            color: #2879d9;
+        }
+
+        .category-card i {
+            font-size: 32px;
+            color: #2879d9;
+            margin-bottom: 15px;
+        }
+
+        .category-card h5 {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        /* BOOK CARD */
+
+        .book-card {
+            height: 100%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+            transition: 0.2s;
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            background: #e9eff7;
+        }
+
+        .no-cover {
+            height: 230px;
+            background: #e9eff7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #91a7c4;
+            font-size: 50px;
+        }
+
+        .book-info {
+            padding: 18px;
+        }
+
+        .book-info h5 {
+            color: #18365d;
+            font-size: 17px;
+            font-weight: bold;
+            min-height: 40px;
+        }
+
+        .book-info p {
+            color: #758399;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .book-info i {
+            color: #2879d9;
+            width: 18px;
+        }
+
+        .detail-btn {
+            display: block;
+            text-align: center;
+            background: #315b9a;
+            color: white;
+            padding: 10px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+
+        .detail-btn:hover {
+            background: #244778;
+            color: white;
+        }
+
+        /* VIEW ALL */
+
+        .view-all {
+            display: inline-block;
+            background: #315b9a;
+            color: white;
+            padding: 11px 25px;
+            border-radius: 7px;
+            text-decoration: none;
+        }
+
+        .view-all:hover {
+            background: #244778;
+            color: white;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            background: white;
+            padding: 60px 7%;
+            text-align: center;
+        }
+
+        .about-section h2 {
+            color: #18365d;
+            font-weight: bold;
+        }
+
+        .about-section p {
+            max-width: 750px;
+            margin: 20px auto;
+            color: #758399;
+            line-height: 1.8;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #102b50;
+            color: #c8d5e7;
+            text-align: center;
+            padding: 25px;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        /* EMPTY MESSAGE */
+
+        .empty-message {
+            text-align: center;
+            padding: 40px 20px;
+            color: #758399;
+        }
+
+        .empty-message i {
+            font-size: 40px;
+            color: #b8c6d8;
+            margin-bottom: 15px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+
+            .hero h1 {
+                font-size: 30px;
+            }
+
+            .section {
+                padding: 45px 5%;
+            }
+
+            .hero-search {
+                flex-direction: column;
+            }
+
+            .hero-search button {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="{% url 'home' %}">
+            <i class="fas fa-book-open me-2"></i>
+            Digital Library
+        </a>
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">
+                        Home
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#categories">
+                        Categories
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#about">
+                        About
+                    </a>
+                </li>
+
+                {% if user.is_authenticated %}
+
+                    {% if user.is_staff %}
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="{% url 'admin_dashboard' %}">
+                                Admin Dashboard
+                            </a>
+                        </li>
+
+                    {% else %}
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               href="{% url 'user_dashboard' %}">
+                                User Dashboard
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                    <li class="nav-item">
+                        <span class="nav-link">
+                            Hello, {{ user.username }}
+                        </span>
+                    </li>
+
+                    <li class="nav-item">
+
+                        <form method="POST" action="{% url 'logout' %}">
+                            {% csrf_token %}
+
+                            <button type="submit"
+                                    class="btn btn-danger btn-sm">
+                                Logout
+                            </button>
+
+                        </form>
+
+                    </li>
+
+                {% else %}
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           href="{% url 'login' %}">
+                            Login
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-btn"
+                           href="{% url 'register' %}">
+                            Register
+                        </a>
+                    </li>
+
+                {% endif %}
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <h1>
+        Discover a World of Knowledge
+    </h1>
+
+    <p>
+        Explore books, learn new things and expand your knowledge.
+    </p>
+
+    <form method="GET"
+          action="{% url 'home' %}"
+          class="hero-search">
+
+        {% if category_id %}
+            <input type="hidden"
+                   name="category"
+                   value="{{ category_id }}">
+        {% endif %}
+
+        <input type="text"
+               name="search"
+               class="form-control"
+               placeholder="Search books, authors or categories..."
+               value="{{ search_query }}">
+
+        <button type="submit">
+            <i class="fas fa-search me-2"></i>
+            Search
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- CATEGORY SECTION -->
+
+<section class="section" id="categories">
+
+    <div class="section-title">
+
+        <h2>Explore Categories</h2>
+
+        <p>
+            Find books based on your interests.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-6 col-md-4 col-lg-3">
+
+            <a href="{% url 'home' %}#categories"
+               class="category-card {% if not category_id %}active{% endif %}">
+
+                <i class="fas fa-layer-group"></i>
+
+                <h5>All Books</h5>
+
+            </a>
+
+        </div>
+
+        {% for category in categories %}
+
+        <div class="col-6 col-md-4 col-lg-3">
+
+            <a href="{% url 'home' %}?category={{ category.id }}#categories"
+               class="category-card {% if category_id == category.id|stringformat:'s' %}active{% endif %}">
+
+                <i class="fas fa-bookmark"></i>
+
+                <h5>{{ category.name }}</h5>
+
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="empty-message">
+                No categories available.
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+{% if search_query or selected_category %}
+
+<!-- FILTERED / SEARCH BOOKS -->
+
+<section class="section pt-0">
+
+    <div class="section-title">
+
+        {% if selected_category %}
+
+            <h2>{{ selected_category.name }} Books</h2>
+
+            <p>
+                Books in {{ selected_category.name }}
+                ({{ total_books }} books found)
+            </p>
+
+        {% else %}
+
+            <h2>Search Results</h2>
+
+            <p>
+                Results for "{{ search_query }}"
+                ({{ total_books }} books found)
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for book in books %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="book-card">
+
+                {% if book.cover_image %}
+
+                    <img src="{{ book.cover_image.url }}"
+                         class="book-cover"
+                         alt="{{ book.title }}">
+
+                {% else %}
+
+                    <div class="no-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+
+                {% endif %}
+
+                <div class="book-info">
+
+                    <h5>{{ book.title }}</h5>
+
+                    <p>
+                        <i class="fas fa-user-edit"></i>
+
+                        {% for author in book.authors.all %}
+                            {{ author.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Unknown Author
+                        {% endfor %}
+                    </p>
+
+                    <p>
+                        <i class="fas fa-language"></i>
+                        {{ book.language }}
+                    </p>
+
+                    <p>
+                        <i class="fas fa-layer-group"></i>
+
+                        {% for category in book.categories.all %}
+                            {{ category.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Uncategorized
+                        {% endfor %}
+                    </p>
+
+                    {% if user.is_authenticated and user.is_staff %}
+
+    <a href="{% url 'admin_book_detail' book.pk %}"
+    class="detail-btn">
+        View Details
+    </a>
+
+{% else %}
+
+    <a href="{% url 'user_book_detail' book.pk %}"
+    class="detail-btn">
+        View Details
+    </a>
+
+{% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="empty-message">
+
+                <i class="fas fa-search d-block"></i>
+
+                <h5>No Books Found</h5>
+
+                <p>
+                    No books match your selected category or search.
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="text-center mt-4">
+
+        <a href="{% url 'home' %}#categories"
+           class="view-all">
+
+            <i class="fas fa-redo me-2"></i>
+            Clear Filter
+
+        </a>
+
+    </div>
+
+</section>
+
+
+{% else %}
+
+
+<!-- LATEST BOOKS -->
+
+<section class="section pt-0">
+
+    <div class="section-title">
+
+        <h2>
+            <i class="fas fa-clock me-2"></i>
+            Latest Books
+        </h2>
+
+        <p>
+            Recently added books in our library.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for book in latest_books %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="book-card">
+
+                {% if book.cover_image %}
+
+                    <img src="{{ book.cover_image.url }}"
+                         class="book-cover"
+                         alt="{{ book.title }}">
+
+                {% else %}
+
+                    <div class="no-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+
+                {% endif %}
+
+                <div class="book-info">
+
+                    <h5>{{ book.title }}</h5>
+
+                    <p>
+                        <i class="fas fa-user-edit"></i>
+
+                        {% for author in book.authors.all %}
+                            {{ author.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Unknown Author
+                        {% endfor %}
+                    </p>
+
+                    <p>
+                        <i class="fas fa-language"></i>
+                        {{ book.language }}
+                    </p>
+
+                    {% if user.is_authenticated and user.is_staff %}
+
+    <a href="{% url 'admin_book_detail' book.pk %}"
+    class="detail-btn">
+        View Details
+    </a>
+
+{% else %}
+
+    <a href="{% url 'user_book_detail' book.pk %}"
+    class="detail-btn">
+        View Details
+    </a>
+
+{% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="empty-message">
+                No published books available yet.
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <div class="text-center mt-4">
+
+        <a href="{% url 'home' %}#categories" class="view-all">
+    View All Books
+    <i class="fas fa-arrow-right ms-2"></i>
+</a>
+
+    </div>
+
+</section>
+
+
+<!-- POPULAR BOOKS -->
+
+<section class="section pt-0">
+
+    <div class="section-title">
+
+        <h2>
+            <i class="fas fa-fire me-2"></i>
+            Popular Books
+        </h2>
+
+        <p>
+            Books with the highest reading activity.
+        </p>
+
+    </div>
+
+    <div class="row g-4">
+
+        {% for book in popular_books %}
+
+        <div class="col-md-6 col-lg-4">
+
+            <div class="book-card">
+
+                {% if book.cover_image %}
+
+                    <img src="{{ book.cover_image.url }}"
+                         class="book-cover"
+                         alt="{{ book.title }}">
+
+                {% else %}
+
+                    <div class="no-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+
+                {% endif %}
+
+                <div class="book-info">
+
+                    <h5>{{ book.title }}</h5>
+
+                    <p>
+                        <i class="fas fa-user-edit"></i>
+
+                        {% for author in book.authors.all %}
+                            {{ author.name }}{% if not forloop.last %}, {% endif %}
+                        {% empty %}
+                            Unknown Author
+                        {% endfor %}
+                    </p>
+
+                    <p>
+                        <i class="fas fa-eye"></i>
+                        {{ book.view_count }} Views
+                    </p>
+
+                    {% if user.is_authenticated and user.is_staff %}
+
+    <a href="{% url 'admin_book_detail' book.pk %}"
+    class="detail-btn">
+        View Details
+    </a>
+
+{% else %}
+
+    <a href="{% url 'user_book_detail' book.pk %}"
+    class="detail-btn">
+        View Details
+    </a>
+
+{% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="col-12">
+
+            <div class="empty-message">
+                No popular books available yet.
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about-section" id="about">
+
+    <h2>About Digital Library</h2>
+
+    <p>
+        Digital Library is an online platform that allows users
+        to explore books, discover different categories,
+        read digital books and download learning materials.
+        Our goal is to make knowledge more accessible and
+        convenient for everyone.
+    </p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        &copy; 2026 Digital Library.
+        All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+</script>
+
+</body>
+
+</html>
