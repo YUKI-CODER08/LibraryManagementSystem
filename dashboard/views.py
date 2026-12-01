@@ -18,7 +18,6 @@ def home_view(request):
     search_query = request.GET.get('search', '').strip()
     category_id = request.GET.get('category', '').strip()
 
-    # All Published Books
     books = Book.objects.filter(
         status='published'
     ).prefetch_related(
@@ -26,7 +25,6 @@ def home_view(request):
         'categories'
     )
 
-    # Search Books
     if search_query:
         books = books.filter(
             Q(title__icontains=search_query) |
@@ -35,7 +33,6 @@ def home_view(request):
             Q(categories__name__icontains=search_query)
         ).distinct()
 
-    # Category Filter
     selected_category = None
 
     if category_id:
@@ -47,7 +44,6 @@ def home_view(request):
             id=category_id
         ).first()
 
-    # Latest Books
     latest_books = Book.objects.filter(
         status='published'
     ).prefetch_related(
@@ -55,7 +51,6 @@ def home_view(request):
         'categories'
     ).order_by('-created_at')[:6]
 
-    # Popular Books
     popular_books = Book.objects.filter(
         status='published'
     ).prefetch_related(
@@ -66,21 +61,16 @@ def home_view(request):
         '-download_count'
     )[:6]
 
-    # All Categories
     categories = Category.objects.all()
 
     context = {
         'search_query': search_query,
         'category_id': category_id,
         'selected_category': selected_category,
-
         'books': books[:6],
-
         'latest_books': latest_books,
         'popular_books': popular_books,
-
         'categories': categories,
-
         'total_books': books.count(),
     }
 
@@ -104,9 +94,15 @@ def admin_dashboard_view(request):
 
         'total_categories': Category.objects.count(),
 
+        # Latest 6 books for Admin Dashboard
+        'recent_books': Book.objects.prefetch_related(
+            'authors',
+            'categories'
+        ).order_by('-created_at')[:6],
+
         'recent_activities': ActivityLog.objects.select_related(
             'user'
-        )[:5],
+        ).order_by('-created_at')[:5],
     }
 
     return render(

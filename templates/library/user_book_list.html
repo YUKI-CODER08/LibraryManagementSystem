@@ -6,16 +6,13 @@
 
     <title>Browse Books | Digital Library</title>
 
-    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 
-    <!-- Font Awesome -->
     <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -26,6 +23,7 @@
             font-family: Arial, sans-serif;
             background: #f4f7fc;
             color: #263449;
+            overflow-x: hidden;
         }
 
         /* SIDEBAR */
@@ -39,6 +37,8 @@
             background: #102b50;
             padding: 25px 15px;
             overflow-y: auto;
+            z-index: 1050;
+            transition: transform 0.3s ease;
         }
 
         .sidebar h4 {
@@ -46,6 +46,12 @@
             text-align: center;
             font-weight: bold;
             margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .sidebar h4 i {
+            color: #55aaff;
         }
 
         .sidebar a {
@@ -58,7 +64,7 @@
             color: #c8d5e7;
             border-radius: 8px;
             transition: 0.3s;
-            font-size: 15px;
+            font-size: 14px;
         }
 
         .sidebar a:hover,
@@ -74,18 +80,41 @@
 
         .logout-btn {
             width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 13px;
             border: none;
             background: none;
             text-align: left;
-            color: #c8d5e7;
+            color: #ff9eae;
             padding: 13px 15px;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .logout-btn i {
+            width: 20px;
+            text-align: center;
         }
 
         .logout-btn:hover {
-            background: #2879d9;
+            background: #8b354a;
             color: white;
+        }
+
+        /* SIDEBAR OVERLAY */
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 1040;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
         }
 
         /* MAIN CONTENT */
@@ -94,7 +123,30 @@
             margin-left: 250px;
             width: calc(100% - 250px);
             min-height: 100vh;
-            padding: 40px 5%;
+            padding: 35px 4%;
+            transition: 0.3s;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            background: #2879d9;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
         }
 
         .page-title {
@@ -106,6 +158,7 @@
         .page-description {
             color: #718096;
             margin-bottom: 30px;
+            line-height: 1.6;
         }
 
         /* SEARCH CARD */
@@ -123,6 +176,7 @@
             padding: 11px 14px;
             border: 1px solid #dce4ef;
             border-radius: 8px;
+            min-width: 0;
         }
 
         .search-card .form-control:focus,
@@ -168,6 +222,8 @@
             overflow: hidden;
             box-shadow: 0 3px 15px rgba(0,0,0,0.05);
             height: 100%;
+            display: flex;
+            flex-direction: column;
             transition: 0.3s;
         }
 
@@ -178,14 +234,16 @@
 
         .book-cover {
             width: 100%;
-            height: 240px;
-            object-fit: cover;
+            height: 260px;
+            object-fit: contain;
+            object-position: center;
             background: #e9eef5;
+            display: block;
         }
 
         .no-cover {
             width: 100%;
-            height: 240px;
+            height: 260px;
             background: #e9eef5;
             display: flex;
             align-items: center;
@@ -196,6 +254,9 @@
 
         .book-info {
             padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
         }
 
         .book-title {
@@ -203,12 +264,14 @@
             font-size: 18px;
             font-weight: bold;
             margin-bottom: 10px;
+            overflow-wrap: anywhere;
         }
 
         .book-author {
             color: #718096;
             font-size: 14px;
             margin-bottom: 10px;
+            line-height: 1.6;
         }
 
         .category-badge {
@@ -237,13 +300,21 @@
             padding: 10px;
             border-radius: 8px;
             text-decoration: none;
-            margin-top: 15px;
+            margin-top: auto;
             transition: 0.3s;
         }
 
         .view-btn:hover {
             background: #244778;
             color: white;
+        }
+
+        /* BOOK COUNT */
+
+        .book-count {
+            color: #718096;
+            font-size: 14px;
+            white-space: nowrap;
         }
 
         /* EMPTY MESSAGE */
@@ -269,58 +340,114 @@
 
         .empty-card p {
             color: #718096;
+            line-height: 1.6;
         }
 
-        /* RESPONSIVE */
+        /* TABLET */
 
-        @media (max-width: 576px) {
+        @media (max-width: 991px) {
 
             .sidebar {
-                width: 70px;
-                padding: 20px 8px;
+                transform: translateX(-100%);
             }
 
-            .sidebar h4 {
-                font-size: 0;
-            }
-
-            .sidebar h4 i {
-                font-size: 25px;
-            }
-
-            .sidebar a {
-                justify-content: center;
-                padding: 13px 5px;
-            }
-
-            .sidebar a span,
-            .logout-btn span {
-                display: none;
-            }
-
-            .sidebar a i {
-                font-size: 18px;
-            }
-
-            .logout-btn {
-                text-align: center;
-                padding: 13px 5px;
+            .sidebar.show {
+                transform: translateX(0);
             }
 
             .main-content {
-                margin-left: 70px;
-                width: calc(100% - 70px);
-                padding: 25px 15px;
+                margin-left: 0;
+                width: 100%;
+                padding: 30px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 576px) {
+
+            .main-content {
+                padding: 20px 15px;
+            }
+
+            .topbar {
+                margin-bottom: 20px;
+            }
+
+            .page-title {
+                font-size: 21px;
+            }
+
+            .page-description {
+                font-size: 13px;
+                margin-bottom: 22px;
             }
 
             .search-card {
-                padding: 18px;
+                padding: 17px;
+            }
+
+            .search-card .form-control,
+            .search-card .form-select {
+                font-size: 13px;
+            }
+
+            .search-btn,
+            .reset-btn {
+                font-size: 13px;
+            }
+
+            .book-count {
+                font-size: 12px;
             }
 
             .book-cover,
             .no-cover {
-                height: 200px;
+                height: 220px;
             }
+
+            .book-info {
+                padding: 16px;
+            }
+
+            .book-title {
+                font-size: 16px;
+            }
+
+            .book-author {
+                font-size: 13px;
+            }
+
+            .empty-card {
+                padding: 40px 15px;
+            }
+
+        }
+
+        /* VERY SMALL MOBILE */
+
+        @media (max-width: 360px) {
+
+            .main-content {
+                padding: 15px 10px;
+            }
+
+            .page-title {
+                font-size: 18px;
+            }
+
+            .book-cover,
+            .no-cover {
+                height: 190px;
+            }
+
         }
 
     </style>
@@ -330,7 +457,7 @@
 
     <!-- SIDEBAR -->
 
-    <div class="sidebar">
+    <div class="sidebar" id="sidebar">
 
         <h4>
             <i class="fas fa-book-open"></i>
@@ -378,17 +505,38 @@
 
     </div>
 
+    <!-- SIDEBAR OVERLAY -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
 
     <!-- MAIN CONTENT -->
 
     <div class="main-content">
 
-        <!-- PAGE TITLE -->
+        <!-- TOPBAR -->
 
-        <h2 class="page-title">
-            <i class="fas fa-book-open me-2"></i>
-            Browse Books
-        </h2>
+        <div class="topbar">
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Open menu">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+            <div>
+
+                <h2 class="page-title">
+                    <i class="fas fa-book-open me-2"></i>
+                    Browse Books
+                </h2>
+
+            </div>
+
+        </div>
 
         <p class="page-description">
             Discover and explore books in our digital library.
@@ -403,8 +551,6 @@
 
                 <div class="row g-2">
 
-                    <!-- SEARCH INPUT -->
-
                     <div class="col-md-6">
 
                         <input type="text"
@@ -414,9 +560,6 @@
                                value="{{ search_query }}">
 
                     </div>
-
-
-                    <!-- CATEGORY FILTER -->
 
                     <div class="col-md-3">
 
@@ -440,9 +583,6 @@
                         </select>
 
                     </div>
-
-
-                    <!-- BUTTONS -->
 
                     <div class="col-md-3 d-flex gap-2">
 
@@ -472,9 +612,9 @@
 
         <!-- BOOK COUNT -->
 
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
 
-            <h5 class="fw-bold" style="color:#243b64;">
+            <h5 class="fw-bold mb-0" style="color:#243b64;">
 
                 {% if search_query or selected_category %}
                     Search Results
@@ -484,7 +624,7 @@
 
             </h5>
 
-            <span class="text-muted">
+            <span class="book-count">
                 {{ total_books }} Books Found
             </span>
 
@@ -497,7 +637,7 @@
 
             {% for book in books %}
 
-                <div class="col-lg-4 col-md-6">
+                <div class="col-6 col-lg-4 col-xl-3">
 
                     <div class="book-card">
 
@@ -506,15 +646,14 @@
                         {% if book.cover_image %}
 
                             <img src="{% url 'public_book_cover' book.pk %}"
-     class="book-cover"
-     alt="{{ book.title }}">
+                                 class="book-cover"
+                                 alt="{{ book.title }}"
+                                 loading="lazy">
 
                         {% else %}
 
                             <div class="no-cover">
-
                                 <i class="fas fa-book"></i>
-
                             </div>
 
                         {% endif %}
@@ -604,8 +743,6 @@
 
             {% empty %}
 
-                <!-- NO BOOK FOUND -->
-
                 <div class="col-12">
 
                     <div class="empty-card">
@@ -637,9 +774,45 @@
     </div>
 
 
-    <!-- Bootstrap JS -->
+    <!-- JAVASCRIPT -->
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function openSidebar() {
+            sidebar.classList.add('show');
+            sidebarOverlay.classList.add('show');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('show');
+            sidebarOverlay.classList.remove('show');
+        }
+
+        menuToggle.addEventListener('click', function () {
+
+            if (sidebar.classList.contains('show')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+
+        });
+
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        window.addEventListener('resize', function () {
+
+            if (window.innerWidth > 991) {
+                closeSidebar();
+            }
+
+        });
+
+    </script>
 
 </body>
 </html>

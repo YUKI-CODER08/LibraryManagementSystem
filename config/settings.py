@@ -12,19 +12,37 @@ import dj_database_url
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
+# ENVIRONMENT VARIABLES
+
+def get_bool_env(name, default=False):
+    return os.environ.get(name, str(default)).lower() == 'true'
+
+
+def get_list_env(name, default=''):
+    return [
+        item.strip()
+        for item in os.environ.get(name, default).split(',')
+        if item.strip()
+    ]
+
+
 # SECURITY SETTINGS
+
+DEBUG = get_bool_env('DEBUG', True)
 
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
     'django-insecure-local-development-key'
 )
 
-DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
+if not DEBUG and SECRET_KEY == 'django-insecure-local-development-key':
+    raise ValueError('SECRET_KEY must be configured in production.')
 
-ALLOWED_HOSTS = os.environ.get(
+
+ALLOWED_HOSTS = get_list_env(
     'ALLOWED_HOSTS',
     'localhost,127.0.0.1,.railway.app'
-).split(',')
+)
 
 
 # APPLICATIONS
@@ -98,6 +116,7 @@ DATABASES = {
     'default': dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
         conn_max_age=600,
+        conn_health_checks=True,
     )
 }
 
@@ -133,13 +152,17 @@ USE_TZ = True
 
 # STATIC FILES
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
-STATICFILES_DIRS = [
-    BASE_DIR / 'static',
-]
+STATICFILES_DIRS = []
+
+STATIC_DIR = BASE_DIR / 'static'
+
+if STATIC_DIR.exists():
+    STATICFILES_DIRS.append(STATIC_DIR)
+
 
 STORAGES = {
     'default': {
@@ -156,8 +179,23 @@ STORAGES = {
 MEDIA_URL = '/media/'
 
 MEDIA_ROOT = Path(
-    os.environ.get('RAILWAY_VOLUME_MOUNT_PATH', BASE_DIR / 'media')
+    os.environ.get(
+        'RAILWAY_VOLUME_MOUNT_PATH',
+        str(BASE_DIR / 'media')
+    )
 )
+
+
+# RAILWAY / HTTPS SETTINGS
+
+SECURE_PROXY_SSL_HEADER = (
+    'HTTP_X_FORWARDED_PROTO',
+    'https'
+)
+
+SESSION_COOKIE_SECURE = not DEBUG
+
+CSRF_COOKIE_SECURE = not DEBUG
 
 
 # DEFAULT PRIMARY KEY
@@ -181,7 +219,7 @@ LOGOUT_REDIRECT_URL = 'home'
 
 # CSRF SETTINGS
 
-CSRF_TRUSTED_ORIGINS = os.environ.get(
+CSRF_TRUSTED_ORIGINS = get_list_env(
     'CSRF_TRUSTED_ORIGINS',
     'https://*.railway.app'
-).split(',')
+)

@@ -1,26 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Manage Authors | Library Management System</title>
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
 
-        /* GENERAL */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
             background: #f4f7fc;
             font-family: Arial, sans-serif;
             color: #263449;
-            margin: 0;
         }
 
         /* SIDEBAR */
+
         .sidebar {
             width: 250px;
             height: 100vh;
@@ -32,6 +40,7 @@
             padding: 25px 15px;
             overflow-y: auto;
             z-index: 1000;
+            transition: transform 0.3s ease;
         }
 
         .brand {
@@ -65,7 +74,7 @@
             margin-bottom: 7px;
             border-radius: 9px;
             font-size: 14px;
-            transition: .3s;
+            transition: 0.2s;
         }
 
         .sidebar a:hover,
@@ -76,9 +85,12 @@
 
         .sidebar a i {
             width: 18px;
+            text-align: center;
+            flex-shrink: 0;
         }
 
         /* LOGOUT */
+
         .logout-link {
             color: #ffb6b6;
             background: none;
@@ -91,28 +103,74 @@
             gap: 13px;
             padding: 13px 14px;
             font-size: 14px;
+            border-radius: 9px;
         }
 
         .logout-link:hover {
             color: white;
+            background: #8b354a;
+        }
+
+        .logout-link i {
+            width: 18px;
+            text-align: center;
+        }
+
+        /* SIDEBAR OVERLAY */
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
         }
 
         /* MAIN CONTENT */
+
         .main-content {
             margin-left: 250px;
             width: calc(100% - 250px);
             min-height: 100vh;
             padding: 40px 5%;
-            box-sizing: border-box;
+        }
+
+        /* TOPBAR */
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 8px;
+            background: #102b50;
+            color: white;
+            font-size: 18px;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         /* PAGE TITLE */
+
         .page-title {
             color: #243b64;
             font-weight: bold;
+            margin-bottom: 8px;
         }
 
         /* CONTENT CARD */
+
         .content-card {
             background: white;
             border-radius: 12px;
@@ -120,9 +178,21 @@
             box-shadow: 0 3px 15px rgba(0,0,0,0.05);
         }
 
+        .card-title {
+            color: #243b64;
+            font-weight: bold;
+        }
+
         /* TABLE */
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
         .table {
             margin-bottom: 0;
+            min-width: 750px;
         }
 
         .table thead {
@@ -132,13 +202,16 @@
         .table th {
             color: #243b64;
             white-space: nowrap;
+            padding: 14px;
         }
 
         .table td {
             vertical-align: middle;
+            padding: 13px 14px;
         }
 
         /* BUTTONS */
+
         .btn-primary {
             background: #315b9a;
             border: none;
@@ -148,66 +221,95 @@
             background: #244778;
         }
 
-        /* RESPONSIVE */
-        @media (max-width: 768px) {
+        .btn-warning,
+        .btn-danger {
+            white-space: nowrap;
+        }
+
+        /* TABLET AND MOBILE */
+
+        @media (max-width: 991px) {
 
             .sidebar {
-                width: 70px;
-                padding: 20px 10px;
+                transform: translateX(-100%);
             }
 
-            .brand {
-                font-size: 0;
-                padding-left: 10px;
-            }
-
-            .brand i {
-                font-size: 22px;
-            }
-
-            .menu-label {
-                display: none;
-            }
-
-            .sidebar a {
-                justify-content: center;
-                font-size: 0;
-                gap: 0;
-            }
-
-            .sidebar a i {
-                font-size: 18px;
-            }
-
-            .logout-link {
-                justify-content: center;
-                font-size: 0;
-            }
-
-            .logout-link i {
-                font-size: 18px;
+            .sidebar.show {
+                transform: translateX(0);
             }
 
             .main-content {
-                margin-left: 70px;
-                width: calc(100% - 70px);
-                padding: 25px 20px;
+                margin-left: 0;
+                width: 100%;
+                padding: 25px;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 576px) {
+
+            .main-content {
+                padding: 18px 13px;
+            }
+
+            .page-title {
+                font-size: 21px;
+            }
+
+            .page-title i {
+                font-size: 19px;
             }
 
             .main-content > .d-flex {
+                align-items: flex-start !important;
+            }
+
+            .page-header-buttons {
+                width: 100%;
+                display: flex;
                 flex-wrap: wrap;
-                gap: 15px;
+            }
+
+            .page-header-buttons a {
+                flex: 1;
+                font-size: 12px;
+                padding: 9px 8px;
+                text-align: center;
+            }
+
+            .content-card {
+                padding: 17px 12px;
+            }
+
+            .card-title {
+                font-size: 17px;
+            }
+
+            .table {
+                min-width: 700px;
+            }
+
+            .alert {
+                font-size: 13px;
             }
 
         }
 
     </style>
+
 </head>
 
 <body>
 
     <!-- SIDEBAR -->
-    <aside class="sidebar">
+
+    <aside class="sidebar" id="sidebar">
 
         <div class="brand">
             <i class="fas fa-book-open"></i>
@@ -218,95 +320,127 @@
 
         <a href="{% url 'admin_dashboard' %}">
             <i class="fas fa-chart-pie"></i>
-            Dashboard
+            <span>Dashboard</span>
         </a>
 
         <a href="{% url 'book_list' %}">
             <i class="fas fa-book"></i>
-            Manage Books
+            <span>Manage Books</span>
         </a>
 
         <a href="{% url 'author_list' %}" class="active">
             <i class="fas fa-user-pen"></i>
-            Manage Authors
+            <span>Manage Authors</span>
         </a>
 
         <a href="{% url 'category_list' %}">
             <i class="fas fa-layer-group"></i>
-            Manage Categories
+            <span>Manage Categories</span>
         </a>
 
         <a href="{% url 'manage_users' %}">
             <i class="fas fa-users"></i>
-            Manage Users
+            <span>Manage Users</span>
         </a>
 
         <div class="menu-label">ACTIVITY MANAGEMENT</div>
 
         <a href="{% url 'reading_history' %}">
             <i class="fas fa-book-reader"></i>
-            Reading History
+            <span>Reading History</span>
         </a>
 
         <a href="{% url 'download_history' %}">
             <i class="fas fa-download"></i>
-            Download History
+            <span>Download History</span>
         </a>
 
-<a href="{% url 'login_history' %}">            <i class="fas fa-right-to-bracket"></i>
-            Login History
+        <a href="{% url 'login_history' %}">
+            <i class="fas fa-right-to-bracket"></i>
+            <span>Login History</span>
         </a>
 
-<a href="{% url 'activity_logs' %}">             <i class="fas fa-clock-rotate-left"></i>
-            Activity Logs
+        <a href="{% url 'activity_logs' %}">
+            <i class="fas fa-clock-rotate-left"></i>
+            <span>Activity Logs</span>
         </a>
 
         <div class="menu-label">ACCOUNT</div>
 
         <a href="{% url 'home' %}">
             <i class="fas fa-house"></i>
-            Visit Website
+            <span>Visit Website</span>
         </a>
 
         <form method="POST" action="{% url 'logout' %}">
             {% csrf_token %}
 
             <button type="submit" class="logout-link">
-                <i class="fas fa-sign-out-alt" style="width:18px;"></i>
-                Logout
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
             </button>
         </form>
 
     </aside>
 
 
+    <!-- SIDEBAR OVERLAY -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
     <!-- MAIN CONTENT -->
+
     <main class="container-fluid main-content">
 
         <!-- PAGE HEADER -->
-        <div class="d-flex justify-content-between align-items-center mb-4">
 
-            <div>
-                <h2 class="page-title">
-                    <i class="fas fa-user-pen me-2"></i>
-                    Manage Authors
-                </h2>
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
 
-                <p class="text-muted mb-0">
-                    Manage your library authors.
-                </p>
+            <div class="topbar">
+
+                <button class="menu-toggle"
+                        type="button"
+                        id="menuToggle">
+
+                    <i class="fas fa-bars"></i>
+
+                </button>
+
+                <div>
+
+                    <h2 class="page-title">
+
+                        <i class="fas fa-user-pen me-2"></i>
+                        Manage Authors
+
+                    </h2>
+
+                    <p class="text-muted mb-0">
+                        Manage your library authors.
+                    </p>
+
+                </div>
+
             </div>
 
-            <div class="d-flex gap-2">
 
-                <a href="{% url 'admin_dashboard' %}" class="btn btn-secondary">
-                    <i class="fas fa-arrow-left"></i>
+            <div class="d-flex gap-2 page-header-buttons">
+
+                <a href="{% url 'admin_dashboard' %}"
+                   class="btn btn-secondary">
+
+                    <i class="fas fa-arrow-left me-1"></i>
                     Dashboard
+
                 </a>
 
-                <a href="{% url 'author_add' %}" class="btn btn-primary">
-                    <i class="fas fa-plus"></i>
+                <a href="{% url 'author_add' %}"
+                   class="btn btn-primary">
+
+                    <i class="fas fa-plus me-1"></i>
                     Add New Author
+
                 </a>
 
             </div>
@@ -315,10 +449,13 @@
 
 
         <!-- SUCCESS MESSAGES -->
+
         {% if messages %}
+
             {% for message in messages %}
 
-                <div class="alert alert-success alert-dismissible fade show">
+                <div class="alert alert-success alert-dismissible fade show"
+                     role="alert">
 
                     {{ message }}
 
@@ -330,13 +467,16 @@
                 </div>
 
             {% endfor %}
+
         {% endif %}
 
 
         <!-- AUTHOR LIST CARD -->
+
         <div class="content-card">
 
-            <h5 class="mb-4">
+            <h5 class="mb-4 card-title">
+                <i class="fas fa-list me-2"></i>
                 Author List
             </h5>
 
@@ -345,6 +485,7 @@
                 <table class="table table-hover align-middle">
 
                     <thead>
+
                         <tr>
                             <th>No.</th>
                             <th>Author Name</th>
@@ -352,6 +493,7 @@
                             <th>Created Date</th>
                             <th>Actions</th>
                         </tr>
+
                     </thead>
 
                     <tbody>
@@ -401,12 +543,16 @@
                         {% empty %}
 
                         <tr>
+
                             <td colspan="5"
                                 class="text-center text-muted py-4">
+
+                                <i class="fas fa-user-slash fa-2x mb-3 d-block"></i>
 
                                 No authors found. Please add a new author.
 
                             </td>
+
                         </tr>
 
                         {% endfor %}
@@ -421,14 +567,49 @@
 
 
         <!-- FOOTER -->
+
         <div class="text-center mt-4 text-muted small">
+
             © 2026 Digital Library Management System
+
         </div>
 
     </main>
 
 
+    <!-- JAVASCRIPT -->
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function openSidebar() {
+            sidebar.classList.add('show');
+            sidebarOverlay.classList.add('show');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('show');
+            sidebarOverlay.classList.remove('show');
+        }
+
+        menuToggle.addEventListener('click', function () {
+
+            if (sidebar.classList.contains('show')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+
+        });
+
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+    </script>
 
 </body>
 </html>

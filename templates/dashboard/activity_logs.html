@@ -19,6 +19,7 @@
             font-family: Arial, sans-serif;
             background: #f4f7fc;
             color: #263449;
+            overflow-x: hidden;
         }
 
         /* SIDEBAR */
@@ -32,7 +33,8 @@
             background: #102b50;
             padding: 25px 15px;
             overflow-y: auto;
-            z-index: 1000;
+            z-index: 1100;
+            transition: transform 0.3s ease;
         }
 
         .brand {
@@ -40,6 +42,7 @@
             font-size: 21px;
             font-weight: bold;
             margin-bottom: 35px;
+            white-space: nowrap;
         }
 
         .brand i {
@@ -66,10 +69,13 @@
             border-radius: 9px;
             margin-bottom: 5px;
             transition: 0.2s;
+            white-space: nowrap;
         }
 
         .sidebar a i {
             width: 18px;
+            text-align: center;
+            flex-shrink: 0;
         }
 
         .sidebar a:hover,
@@ -80,10 +86,41 @@
 
         .logout-link {
             color: #ffb6b6;
+            background: none;
+            border: none;
+            width: 100%;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px 14px;
+            font-size: 14px;
+            border-radius: 9px;
         }
 
         .logout-link:hover {
+            background: #2879d9;
             color: white;
+        }
+
+        .logout-link i {
+            width: 18px;
+            text-align: center;
+        }
+
+        /* OVERLAY */
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1050;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
         }
 
         /* MAIN CONTENT */
@@ -92,13 +129,21 @@
             margin-left: 250px;
             padding: 30px;
             min-height: 100vh;
+            transition: margin-left 0.3s ease;
         }
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
             margin-bottom: 30px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
         }
 
         .topbar h2 {
@@ -112,6 +157,24 @@
             color: #8492a6;
             font-size: 14px;
             margin-top: 8px;
+            margin-bottom: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 9px;
+            background: #18365d;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .menu-toggle:hover {
+            background: #2879d9;
         }
 
         .user-info {
@@ -120,6 +183,7 @@
             gap: 12px;
             font-size: 14px;
             font-weight: bold;
+            white-space: nowrap;
         }
 
         .avatar {
@@ -132,6 +196,7 @@
             align-items: center;
             justify-content: center;
             font-size: 18px;
+            flex-shrink: 0;
         }
 
         /* STAT CARDS */
@@ -160,6 +225,7 @@
             font-weight: bold;
             margin: 0 0 5px;
             color: #18365d;
+            overflow-wrap: anywhere;
         }
 
         .stat-card p {
@@ -196,12 +262,25 @@
             border-radius: 13px;
             margin-top: 30px;
             box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            min-width: 0;
         }
 
         .content-card h5 {
             color: #18365d;
             font-weight: bold;
             margin-bottom: 20px;
+            font-size: 17px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table {
+            min-width: 900px;
+            margin-bottom: 0;
         }
 
         .table th {
@@ -226,6 +305,7 @@
             font-size: 11px;
             font-weight: bold;
             text-transform: capitalize;
+            white-space: nowrap;
         }
 
         .badge-login {
@@ -279,6 +359,7 @@
             color: #8492a6;
             font-size: 12px;
             margin-top: 40px;
+            line-height: 1.6;
         }
 
         /* TOAST */
@@ -288,6 +369,7 @@
             top: 20px;
             right: 20px;
             z-index: 2000;
+            max-width: calc(100% - 40px);
         }
 
         .custom-toast {
@@ -297,72 +379,136 @@
             border-radius: 8px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.12);
             min-width: 280px;
+            max-width: 100%;
             font-size: 14px;
             border-left: 4px solid #20a45b;
+            overflow-wrap: anywhere;
         }
 
         .custom-toast.error {
             border-left-color: #dc3545;
         }
 
-        /* RESPONSIVE */
+        /* TABLET */
 
-        @media (max-width: 768px) {
+        @media (max-width: 992px) {
 
             .sidebar {
-                width: 70px;
-                padding: 25px 10px;
+                transform: translateX(-100%);
             }
 
-            .brand {
-                font-size: 0;
-                text-align: center;
-            }
-
-            .brand i {
-                font-size: 23px;
-                margin: 0;
-            }
-
-            .menu-label {
-                display: none;
-            }
-
-            .sidebar a {
-                justify-content: center;
-                padding: 13px 5px;
-                font-size: 0;
-            }
-
-            .sidebar a i {
-                font-size: 17px;
-                margin: 0;
-            }
-
-            .sidebar form button {
-                justify-content: center;
-                font-size: 0 !important;
-            }
-
-            .sidebar form button i {
-                font-size: 17px;
+            .sidebar.active {
+                transform: translateX(0);
             }
 
             .main-content {
-                margin-left: 70px;
-                padding: 20px 12px;
+                margin-left: 0;
+                padding: 25px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 576px) {
+
+            .main-content {
+                padding: 18px 12px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                margin-bottom: 22px;
+            }
+
+            .topbar-left {
+                gap: 10px;
             }
 
             .topbar h2 {
-                font-size: 20px;
+                font-size: 19px;
+            }
+
+            .page-description {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .menu-toggle {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .user-info {
+                gap: 0;
             }
 
             .user-info span {
                 display: none;
             }
 
+            .avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 15px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .stat-card .icon {
+                width: 43px;
+                height: 43px;
+                font-size: 18px;
+                margin-bottom: 12px;
+            }
+
+            .stat-card h3 {
+                font-size: 22px;
+            }
+
+            .stat-card p {
+                font-size: 12px;
+            }
+
             .content-card {
                 padding: 15px;
+                margin-top: 22px;
+            }
+
+            .content-card h5 {
+                font-size: 15px;
+                margin-bottom: 15px;
+            }
+
+            .table th,
+            .table td {
+                padding: 12px;
+            }
+
+            footer {
+                font-size: 11px;
+                margin-top: 30px;
+            }
+
+            .toast-container {
+                top: 12px;
+                right: 12px;
+                left: 12px;
+                max-width: none;
+            }
+
+            .custom-toast {
+                min-width: 0;
+                width: 100%;
+                font-size: 13px;
             }
         }
     </style>
@@ -372,7 +518,7 @@
 
 <!-- SIDEBAR -->
 
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
 
     <div class="brand">
         <i class="fas fa-book-open"></i>
@@ -428,17 +574,17 @@
     <form method="POST" action="{% url 'logout' %}">
         {% csrf_token %}
 
-        <button type="submit"
-                class="logout-link"
-                style="background:none; border:none; width:100%; text-align:left; cursor:pointer; display:flex; align-items:center; gap:13px; padding:13px 14px; font-size:14px;">
-
-            <i class="fas fa-sign-out-alt" style="width:18px;"></i>
+        <button type="submit" class="logout-link">
+            <i class="fas fa-sign-out-alt"></i>
             Logout
-
         </button>
     </form>
 
 </aside>
+
+<!-- SIDEBAR OVERLAY -->
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
 
 <!-- MAIN CONTENT -->
@@ -449,12 +595,26 @@
 
     <div class="topbar">
 
-        <div>
-            <h2>Activity Logs</h2>
+        <div class="topbar-left">
 
-            <p class="page-description">
-                Monitor all activities performed in the Digital Library.
-            </p>
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+            <div>
+                <h2>Activity Logs</h2>
+
+                <p class="page-description">
+                    Monitor all activities performed in the Digital Library.
+                </p>
+            </div>
+
         </div>
 
         <div class="user-info">
@@ -472,9 +632,9 @@
 
     <!-- STAT CARDS -->
 
-    <div class="row g-4">
+    <div class="row g-3 g-md-4">
 
-        <div class="col-md-3">
+        <div class="col-6 col-lg-3">
             <div class="stat-card">
 
                 <div class="icon blue-icon">
@@ -488,7 +648,7 @@
         </div>
 
 
-        <div class="col-md-3">
+        <div class="col-6 col-lg-3">
             <div class="stat-card">
 
                 <div class="icon green-icon">
@@ -502,7 +662,7 @@
         </div>
 
 
-        <div class="col-md-3">
+        <div class="col-6 col-lg-3">
             <div class="stat-card">
 
                 <div class="icon orange-icon">
@@ -516,7 +676,7 @@
         </div>
 
 
-        <div class="col-md-3">
+        <div class="col-6 col-lg-3">
             <div class="stat-card">
 
                 <div class="icon red-icon">
@@ -576,11 +736,9 @@
                         </td>
 
                         <td>
-
                             <span class="action-badge badge-{{ activity.action }}">
                                 {{ activity.get_action_display }}
                             </span>
-
                         </td>
 
                         <td>
@@ -653,6 +811,74 @@
 
 
 <script>
+
+    // SIDEBAR TOGGLE
+
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    function openSidebar() {
+        sidebar.classList.add('active');
+        sidebarOverlay.classList.add('show');
+        menuToggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove('active');
+        sidebarOverlay.classList.remove('show');
+        menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', function () {
+
+        if (sidebar.classList.contains('active')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+
+    });
+
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    // CLOSE SIDEBAR AFTER CLICKING A LINK
+
+    sidebar.querySelectorAll('a').forEach(function (link) {
+
+        link.addEventListener('click', function () {
+
+            if (window.innerWidth <= 992) {
+                closeSidebar();
+            }
+
+        });
+
+    });
+
+    // CLOSE SIDEBAR WHEN SCREEN RESIZES TO DESKTOP
+
+    window.addEventListener('resize', function () {
+
+        if (window.innerWidth > 992) {
+            closeSidebar();
+        }
+
+    });
+
+    // ESCAPE KEY
+
+    document.addEventListener('keydown', function (event) {
+
+        if (event.key === 'Escape') {
+            closeSidebar();
+        }
+
+    });
+
+
+    // AUTO HIDE TOAST MESSAGES
+
     setTimeout(function () {
 
         document.querySelectorAll('.custom-toast').forEach(function (toast) {
@@ -667,6 +893,7 @@
         });
 
     }, 3000);
+
 </script>
 
 </body>

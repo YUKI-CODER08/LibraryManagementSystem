@@ -31,12 +31,16 @@
             background: #102b50;
             padding: 25px 15px;
             color: white;
+            z-index: 1000;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
         }
 
         .sidebar h4 {
             text-align: center;
             margin-bottom: 35px;
             font-weight: bold;
+            font-size: 21px;
         }
 
         .sidebar a {
@@ -47,6 +51,7 @@
             margin-bottom: 8px;
             border-radius: 7px;
             font-size: 15px;
+            transition: 0.2s;
         }
 
         .sidebar a:hover,
@@ -71,6 +76,8 @@
             text-align: left;
             padding: 13px 15px;
             border-radius: 7px;
+            font-size: 15px;
+            transition: 0.2s;
         }
 
         .logout-btn:hover {
@@ -78,18 +85,51 @@
             color: white;
         }
 
+        /* MOBILE OVERLAY */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 999;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
         /* MAIN CONTENT */
         .main-content {
             margin-left: 250px;
             width: calc(100% - 250px);
             min-height: 100vh;
-            padding: 40px 5%;
+            padding: 35px 5%;
+            transition: 0.3s;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: #102b50;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            font-size: 18px;
         }
 
         .page-title {
             color: #243b64;
             font-weight: bold;
-            margin-bottom: 25px;
+            margin: 0;
+            font-size: 27px;
         }
 
         .detail-card {
@@ -99,13 +139,15 @@
             box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
         }
 
+        /* BOOK COVER */
         .book-cover {
             width: 100%;
             max-width: 280px;
             height: 360px;
-            object-fit: cover;
+            object-fit: contain;
+            background: #f4f7fc;
             border-radius: 8px;
-            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
         }
 
         .no-cover {
@@ -119,18 +161,23 @@
             justify-content: center;
             color: #8090a5;
             font-size: 65px;
+            margin: auto;
         }
 
+        /* BOOK INFORMATION */
         .book-title {
             color: #243b64;
             font-size: 28px;
             font-weight: bold;
             margin-bottom: 20px;
+            overflow-wrap: anywhere;
         }
 
         .book-info {
             margin-bottom: 13px;
             font-size: 15px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
         }
 
         .book-info strong {
@@ -142,10 +189,12 @@
         .description {
             line-height: 1.8;
             color: #586579;
-            margin-top: 20px;
+            margin-top: 15px;
             white-space: pre-line;
+            overflow-wrap: anywhere;
         }
 
+        /* ACTION BUTTONS */
         .action-buttons {
             margin-top: 30px;
             display: flex;
@@ -154,12 +203,15 @@
         }
 
         .btn-primary-custom {
+            display: inline-block;
             background: #315b9a;
             color: white;
             border: none;
             padding: 11px 22px;
             border-radius: 7px;
             text-decoration: none;
+            transition: 0.2s;
+            text-align: center;
         }
 
         .btn-primary-custom:hover {
@@ -168,11 +220,14 @@
         }
 
         .btn-secondary-custom {
+            display: inline-block;
             background: #e8edf5;
             color: #243b64;
             padding: 11px 22px;
             border-radius: 7px;
             text-decoration: none;
+            transition: 0.2s;
+            text-align: center;
         }
 
         .btn-secondary-custom:hover {
@@ -180,44 +235,91 @@
             color: #243b64;
         }
 
-        @media (max-width: 768px) {
+        /* TABLET AND MOBILE */
+        @media (max-width: 991px) {
+
             .sidebar {
-                width: 70px;
-                padding: 20px 8px;
+                transform: translateX(-100%);
             }
 
-            .sidebar h4 {
-                font-size: 0;
-            }
-
-            .sidebar a,
-            .logout-btn {
-                text-align: center;
-                padding: 13px 5px;
-                font-size: 0;
-            }
-
-            .sidebar i {
-                font-size: 18px;
-            }
-
-            .sidebar i {
-                width: auto;
+            .sidebar.show {
+                transform: translateX(0);
             }
 
             .main-content {
-                margin-left: 70px;
-                width: calc(100% - 70px);
-                padding: 25px 20px;
+                margin-left: 0;
+                width: 100%;
+                padding: 25px;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+            }
+
+            .page-title {
+                font-size: 23px;
             }
 
             .detail-card {
-                padding: 20px;
+                padding: 25px;
+            }
+        }
+
+        /* SMALL MOBILE */
+        @media (max-width: 576px) {
+
+            .main-content {
+                padding: 18px 13px;
+            }
+
+            .topbar {
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .page-title {
+                font-size: 20px;
+            }
+
+            .detail-card {
+                padding: 18px 15px;
+            }
+
+            .book-cover,
+            .no-cover {
+                max-width: 220px;
+                height: 290px;
             }
 
             .book-title {
-                font-size: 23px;
+                font-size: 22px;
                 margin-top: 25px;
+                margin-bottom: 18px;
+            }
+
+            .book-info {
+                font-size: 14px;
+            }
+
+            .book-info strong {
+                min-width: 90px;
+            }
+
+            .description {
+                font-size: 14px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .action-buttons a,
+            .action-buttons button {
+                width: 100%;
             }
         }
     </style>
@@ -226,9 +328,11 @@
 <body>
 
     <!-- SIDEBAR -->
-    <div class="sidebar">
+    <div class="sidebar" id="sidebar">
 
-        <h4><i class="fas fa-book-open"></i> Digital Library</h4>
+        <h4>
+            <i class="fas fa-book-open"></i> Digital Library
+        </h4>
 
         <a href="{% url 'user_dashboard' %}">
             <i class="fas fa-home"></i> Dashboard
@@ -256,6 +360,7 @@
 
         <form method="POST" action="{% url 'logout' %}" class="logout-form">
             {% csrf_token %}
+
             <button type="submit" class="logout-btn">
                 <i class="fas fa-sign-out-alt"></i> Logout
             </button>
@@ -263,29 +368,47 @@
 
     </div>
 
+    <!-- SIDEBAR OVERLAY -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
 
     <!-- MAIN CONTENT -->
     <div class="main-content">
 
-        <h2 class="page-title">
-            <i class="fas fa-book-open me-2"></i> Book Details
-        </h2>
+        <!-- TOPBAR -->
+        <div class="topbar">
+
+            <button class="menu-toggle" id="menuToggle" type="button">
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <h2 class="page-title">
+                <i class="fas fa-book-open me-2"></i> Book Details
+            </h2>
+
+        </div>
+
 
         <div class="detail-card">
 
-            <div class="row">
+            <div class="row align-items-start">
 
                 <!-- BOOK COVER -->
                 <div class="col-md-4 text-center">
 
                     {% if book.cover_image %}
-    <img src="{% url 'public_book_cover' book.pk %}"
-         alt="{{ book.title }}"
-         class="book-cover">
-{% else %}
-                        <div class="no-cover mx-auto">
+
+                        <img src="{% url 'public_book_cover' book.pk %}"
+                             alt="{{ book.title }}"
+                             class="book-cover"
+                             loading="lazy">
+
+                    {% else %}
+
+                        <div class="no-cover">
                             <i class="fas fa-book"></i>
                         </div>
+
                     {% endif %}
 
                 </div>
@@ -338,46 +461,48 @@
                         {{ book.description|default:"No description available." }}
                     </p>
 
+
                     <!-- ACTION BUTTONS -->
                     <div class="action-buttons">
 
-    {% if book.pdf_file %}
+                        {% if book.pdf_file %}
 
-        <a href="{% url 'read_book' book.pk %}"
-           target="_blank"
-           class="btn-primary-custom">
+                            <a href="{% url 'read_book' book.pk %}"
+                               target="_blank"
+                               class="btn-primary-custom">
 
-            <i class="fas fa-book-reader me-1"></i>
-            Read Book
+                                <i class="fas fa-book-reader me-1"></i>
+                                Read Book
 
-        </a>
+                            </a>
 
-        <a href="{% url 'download_book' book.pk %}"
-           class="btn-primary-custom">
+                            <a href="{% url 'download_book' book.pk %}"
+                               class="btn-primary-custom">
 
-            <i class="fas fa-download me-1"></i>
-            Download PDF
+                                <i class="fas fa-download me-1"></i>
+                                Download PDF
 
-        </a>
+                            </a>
 
-    {% else %}
+                        {% else %}
 
-        <button class="btn btn-secondary" disabled>
-            <i class="fas fa-file-pdf me-1"></i>
-            PDF Not Available
-        </button>
+                            <button class="btn btn-secondary" disabled>
+                                <i class="fas fa-file-pdf me-1"></i>
+                                PDF Not Available
+                            </button>
 
-    {% endif %}
+                        {% endif %}
 
-    <a href="{% url 'user_book_list' %}"
-       class="btn-secondary-custom">
+                        <a href="{% url 'user_book_list' %}"
+                           class="btn-secondary-custom">
 
-        <i class="fas fa-arrow-left me-1"></i>
-        Back to Books
+                            <i class="fas fa-arrow-left me-1"></i>
+                            Back to Books
 
-    </a>
+                        </a>
 
-</div>
+                    </div>
+
                 </div>
 
             </div>
@@ -385,6 +510,34 @@
         </div>
 
     </div>
+
+
+    <!-- SIDEBAR JAVASCRIPT -->
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+        function openSidebar() {
+            sidebar.classList.add('show');
+            sidebarOverlay.classList.add('show');
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('show');
+            sidebarOverlay.classList.remove('show');
+        }
+
+        menuToggle.addEventListener('click', function () {
+            if (sidebar.classList.contains('show')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
+        });
+
+        sidebarOverlay.addEventListener('click', closeSidebar);
+    </script>
 
 </body>
 </html>

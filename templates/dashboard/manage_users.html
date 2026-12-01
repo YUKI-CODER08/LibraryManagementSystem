@@ -25,6 +25,7 @@
             font-family: Arial, sans-serif;
             background: #f4f7fc;
             color: #263449;
+            overflow-x: hidden;
         }
 
         /* SIDEBAR */
@@ -39,6 +40,8 @@
             color: white;
             padding: 25px 15px;
             overflow-y: auto;
+            z-index: 1001;
+            transition: transform 0.3s ease;
         }
 
         .brand {
@@ -46,6 +49,7 @@
             font-weight: bold;
             margin-bottom: 40px;
             padding-left: 12px;
+            white-space: nowrap;
         }
 
         .brand i {
@@ -83,6 +87,7 @@
 
         .sidebar a i {
             width: 18px;
+            flex-shrink: 0;
         }
 
         .logout-link {
@@ -90,24 +95,66 @@
             margin-top: 20px;
         }
 
+        .logout-link:hover {
+            background: rgba(220, 53, 69, 0.15) !important;
+        }
+
+        /* SIDEBAR OVERLAY */
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1000;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
         /* MAIN CONTENT */
 
         .main-content {
             margin-left: 250px;
             padding: 30px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
         }
+
+        /* TOPBAR */
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
             margin-bottom: 35px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
         .topbar h2 {
             font-size: 25px;
             font-weight: bold;
             color: #18365d;
+            margin: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 8px;
+            background: #315b9a;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
         }
 
         .admin-info {
@@ -125,6 +172,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            flex-shrink: 0;
         }
 
         /* STATISTICS */
@@ -138,6 +186,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 12px;
             transition: 0.3s;
         }
 
@@ -167,6 +216,7 @@
             justify-content: center;
             align-items: center;
             font-size: 22px;
+            flex-shrink: 0;
         }
 
         .icon-blue {
@@ -206,10 +256,12 @@
             display: flex;
             gap: 10px;
             margin-bottom: 25px;
+            flex-wrap: wrap;
         }
 
         .search-box input {
             max-width: 350px;
+            min-width: 0;
             padding: 11px;
             border: 1px solid #d5dfeb;
             border-radius: 7px;
@@ -221,6 +273,7 @@
             border: none;
             padding: 10px 20px;
             border-radius: 7px;
+            white-space: nowrap;
         }
 
         .btn-search:hover {
@@ -230,8 +283,16 @@
 
         /* TABLE */
 
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
         .table {
             vertical-align: middle;
+            min-width: 850px;
+            margin-bottom: 0;
         }
 
         .table th {
@@ -247,6 +308,7 @@
             padding: 15px 14px;
             font-size: 13px;
             color: #53647a;
+            white-space: nowrap;
         }
 
         .status-active {
@@ -274,6 +336,7 @@
             padding: 7px 12px;
             border-radius: 6px;
             font-size: 12px;
+            white-space: nowrap;
         }
 
         .btn-deactivate {
@@ -283,6 +346,7 @@
             padding: 7px 12px;
             border-radius: 6px;
             font-size: 12px;
+            white-space: nowrap;
         }
 
         .btn-activate:hover,
@@ -294,7 +358,7 @@
         .empty-message {
             text-align: center;
             color: #9aa8b8;
-            padding: 30px;
+            padding: 30px !important;
         }
 
         /* CONFIRMATION MODAL */
@@ -354,6 +418,7 @@
             color: #8492a6;
             font-size: 14px;
             margin-bottom: 25px;
+            overflow-wrap: anywhere;
         }
 
         .modal-actions {
@@ -437,6 +502,7 @@
 
         .toast-icon {
             font-size: 21px;
+            flex-shrink: 0;
         }
 
         .custom-toast.success .toast-icon {
@@ -451,6 +517,7 @@
             flex: 1;
             font-size: 14px;
             color: #53647a;
+            overflow-wrap: anywhere;
         }
 
         .toast-close {
@@ -459,6 +526,7 @@
             color: #8492a6;
             cursor: pointer;
             font-size: 16px;
+            flex-shrink: 0;
         }
 
         @keyframes toastShow {
@@ -473,68 +541,159 @@
             }
         }
 
-        /* RESPONSIVE */
+        /* TABLET AND MOBILE */
 
-        @media (max-width: 768px) {
+        @media (max-width: 991px) {
 
             .sidebar {
-                width: 70px;
-                padding: 20px 8px;
+                transform: translateX(-100%);
             }
 
-            .brand {
-                font-size: 0;
-                padding-left: 14px;
-            }
-
-            .brand i {
-                font-size: 22px;
-            }
-
-            .sidebar a {
-                justify-content: center;
-                font-size: 0;
-            }
-
-            .sidebar a i {
-                font-size: 18px;
-            }
-
-            .menu-label {
-                font-size: 0;
+            .sidebar.show {
+                transform: translateX(0);
             }
 
             .main-content {
-                margin-left: 70px;
-                padding: 20px 12px;
+                margin-left: 0;
+                padding: 25px;
+            }
+
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .toast-container-custom {
+                top: 15px;
+                right: 15px;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 576px) {
+
+            .main-content {
+                padding: 18px 12px;
+            }
+
+            .topbar {
+                margin-bottom: 25px;
+                gap: 8px;
+            }
+
+            .topbar-left {
+                gap: 10px;
             }
 
             .topbar h2 {
                 font-size: 19px;
             }
 
+            .menu-toggle {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .admin-info {
+                gap: 7px;
+            }
+
+            .admin-avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 14px;
+            }
+
+            .admin-info strong {
+                font-size: 12px;
+            }
+
             .admin-info span {
                 display: none;
             }
 
+            .admin-info div div {
+                font-size: 10px !important;
+            }
+
+            .mb-4 h3 {
+                font-size: 21px;
+            }
+
+            .mb-4 p {
+                font-size: 13px;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .stat-card h3 {
+                font-size: 25px;
+            }
+
+            .stat-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 19px;
+            }
+
+            .content-card {
+                padding: 16px 12px;
+                margin-top: 22px;
+            }
+
+            .content-card h5 {
+                font-size: 16px;
+            }
+
             .search-box {
-                flex-wrap: wrap;
+                flex-direction: column;
+                gap: 10px;
             }
 
             .search-box input {
-                max-width: 100%;
                 width: 100%;
+                max-width: 100%;
+            }
+
+            .btn-search,
+            .search-box a {
+                width: 100%;
+                text-align: center;
             }
 
             .toast-container-custom {
-                left: 80px;
-                right: 10px;
-                top: 10px;
+                left: 12px;
+                right: 12px;
+                top: 12px;
             }
 
             .custom-toast {
-                min-width: auto;
+                min-width: 0;
+                max-width: 100%;
                 width: 100%;
+                padding: 13px;
+            }
+
+            .modal-box {
+                padding: 25px 18px;
+            }
+
+            .modal-box h4 {
+                font-size: 20px;
+            }
+
+            .modal-actions {
+                gap: 8px;
+            }
+
+            .btn-cancel,
+            .btn-confirm {
+                padding: 10px 16px;
             }
         }
 
@@ -553,13 +712,11 @@
     <div class="custom-toast {% if message.tags == 'success' %}success{% else %}error{% endif %}">
 
         <div class="toast-icon">
-
             {% if message.tags == 'success' %}
                 <i class="fas fa-circle-check"></i>
             {% else %}
                 <i class="fas fa-circle-exclamation"></i>
             {% endif %}
-
         </div>
 
         <div class="toast-text">
@@ -580,9 +737,15 @@
 {% endif %}
 
 
+<!-- SIDEBAR OVERLAY -->
+
+<div class="sidebar-overlay" id="sidebarOverlay"
+     onclick="closeSidebar()"></div>
+
+
 <!-- SIDEBAR -->
 
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
 
     <div class="brand">
         <i class="fas fa-book-open"></i>
@@ -618,21 +781,23 @@
 
     <div class="menu-label">ACTIVITY MANAGEMENT</div>
 
-<a href="{% url 'reading_history' %}">
+    <a href="{% url 'reading_history' %}">
         <i class="fas fa-book-reader"></i>
         Reading History
     </a>
 
-   <a href="{% url 'download_history' %}">
+    <a href="{% url 'download_history' %}">
         <i class="fas fa-download"></i>
         Download History
     </a>
 
-<a href="{% url 'login_history' %}">        <i class="fas fa-right-to-bracket"></i>
+    <a href="{% url 'login_history' %}">
+        <i class="fas fa-right-to-bracket"></i>
         Login History
     </a>
 
-<a href="{% url 'activity_logs' %}">         <i class="fas fa-clock-rotate-left"></i>
+    <a href="{% url 'activity_logs' %}">
+        <i class="fas fa-clock-rotate-left"></i>
         Activity Logs
     </a>
 
@@ -663,9 +828,24 @@
 
 <main class="main-content">
 
+    <!-- TOPBAR -->
+
     <div class="topbar">
 
-        <h2>Manage Users</h2>
+        <div class="topbar-left">
+
+            <button class="menu-toggle"
+                    type="button"
+                    onclick="toggleSidebar()"
+                    aria-label="Toggle navigation">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+            <h2>Manage Users</h2>
+
+        </div>
 
         <div class="admin-info">
 
@@ -835,13 +1015,11 @@
                         </td>
 
                         <td>
-
                             {% if user.first_name or user.last_name %}
                                 {{ user.first_name }} {{ user.last_name }}
                             {% else %}
                                 -
                             {% endif %}
-
                         </td>
 
                         <td>
@@ -1015,7 +1193,46 @@
     let selectedForm = null;
 
 
-    // OPEN MODAL
+    // SIDEBAR TOGGLE
+
+    function toggleSidebar() {
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        sidebar.classList.toggle('show');
+        overlay.classList.toggle('show');
+
+    }
+
+
+    // CLOSE SIDEBAR
+
+    function closeSidebar() {
+
+        document.getElementById('sidebar').classList.remove('show');
+
+        document.getElementById('sidebarOverlay').classList.remove('show');
+
+    }
+
+
+    // CLOSE SIDEBAR WHEN CLICKING LINK ON MOBILE
+
+    document.querySelectorAll('.sidebar a').forEach(function(link) {
+
+        link.addEventListener('click', function() {
+
+            if (window.innerWidth <= 991) {
+                closeSidebar();
+            }
+
+        });
+
+    });
+
+
+    // OPEN STATUS MODAL
 
     function showStatusModal(button) {
 
@@ -1097,7 +1314,7 @@
     }
 
 
-    // CLICK OUTSIDE TO CLOSE
+    // CLICK OUTSIDE MODAL TO CLOSE
 
     document.getElementById('statusModal').addEventListener(
         'click',
@@ -1124,12 +1341,27 @@
             toast.style.transform = 'translateX(30px)';
 
             setTimeout(function() {
+
                 toast.remove();
+
             }, 400);
 
         });
 
     }, 4000);
+
+
+    // CLOSE SIDEBAR WHEN SCREEN RESIZES TO DESKTOP
+
+    window.addEventListener('resize', function() {
+
+        if (window.innerWidth > 991) {
+
+            closeSidebar();
+
+        }
+
+    });
 
 </script>
 

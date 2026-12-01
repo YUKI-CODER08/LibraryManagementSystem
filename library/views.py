@@ -739,27 +739,24 @@ def download_book_view(request, pk):
 # ==========================================
 
 def public_book_cover_view(request, pk):
+    
+    # Admin can view all book covers
+    if request.user.is_authenticated and request.user.is_staff:
+        book = get_object_or_404(Book, pk=pk)
 
-    book = get_object_or_404(
-        Book,
-        pk=pk,
-        status='published'
-    )
+    # Everyone else can view published book covers
+    else:
+        book = get_object_or_404(Book, pk=pk, status='published')
 
     if not book.cover_image:
         raise Http404("Book cover is not available.")
 
     try:
         file = book.cover_image.open('rb')
-
     except (FileNotFoundError, OSError):
         raise Http404("Book cover not found.")
 
-    # DETECT IMAGE TYPE AUTOMATICALLY
-
-    content_type, _ = mimetypes.guess_type(
-        book.cover_image.name
-    )
+    content_type, _ = mimetypes.guess_type(book.cover_image.name)
 
     return FileResponse(
         file,

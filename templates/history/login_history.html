@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -19,6 +20,7 @@
             font-family: Arial, sans-serif;
             background: #f4f7fc;
             color: #263449;
+            overflow-x: hidden;
         }
 
         /* SIDEBAR */
@@ -32,7 +34,8 @@
             background: #102b50;
             padding: 25px 15px;
             overflow-y: auto;
-            z-index: 1000;
+            z-index: 1001;
+            transition: transform 0.3s ease;
         }
 
         .brand {
@@ -40,6 +43,8 @@
             font-size: 21px;
             font-weight: bold;
             margin-bottom: 35px;
+            padding-left: 12px;
+            white-space: nowrap;
         }
 
         .brand i {
@@ -53,6 +58,7 @@
             font-weight: bold;
             letter-spacing: 1px;
             margin: 25px 0 10px;
+            padding: 0 12px;
         }
 
         .sidebar a {
@@ -70,6 +76,7 @@
 
         .sidebar a i {
             width: 18px;
+            flex-shrink: 0;
         }
 
         .sidebar a:hover,
@@ -79,11 +86,26 @@
         }
 
         .logout-link {
-            color: #ffb6b6;
+            color: #ffb6b6 !important;
         }
 
         .logout-link:hover {
-            color: white;
+            color: white !important;
+            background: rgba(220, 53, 69, 0.15) !important;
+        }
+
+        /* SIDEBAR OVERLAY */
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1000;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
         }
 
         /* MAIN CONTENT */
@@ -92,13 +114,23 @@
             margin-left: 250px;
             padding: 30px;
             min-height: 100vh;
+            transition: margin-left 0.3s ease;
         }
+
+        /* TOPBAR */
 
         .topbar {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
             margin-bottom: 30px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
         }
 
         .topbar h2 {
@@ -106,6 +138,21 @@
             font-size: 25px;
             font-weight: bold;
             margin: 0;
+        }
+
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 8px;
+            background: #315b9a;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .user-info {
@@ -126,12 +173,14 @@
             align-items: center;
             justify-content: center;
             font-size: 18px;
+            flex-shrink: 0;
         }
 
         .page-description {
             color: #8492a6;
             font-size: 14px;
             margin-top: 8px;
+            margin-bottom: 0;
         }
 
         /* STAT CARDS */
@@ -199,6 +248,17 @@
             margin-bottom: 20px;
         }
 
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table {
+            min-width: 750px;
+            margin-bottom: 0;
+        }
+
         .table th {
             background: #f8faff;
             color: #8492a6;
@@ -212,6 +272,7 @@
             font-size: 13px;
             padding: 15px;
             vertical-align: middle;
+            white-space: nowrap;
         }
 
         .status {
@@ -252,85 +313,151 @@
 
         /* TOAST MESSAGES */
 
-        .toast-container {
+        .toast-container-custom {
             position: fixed;
             top: 20px;
             right: 20px;
             z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
         }
 
         .custom-toast {
             background: white;
             padding: 15px 20px;
-            margin-bottom: 10px;
             border-radius: 8px;
             box-shadow: 0 3px 15px rgba(0,0,0,0.12);
             min-width: 280px;
+            max-width: 380px;
             font-size: 14px;
             border-left: 4px solid #20a45b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
         }
 
         .custom-toast.error {
             border-left-color: #dc3545;
         }
 
-        /* RESPONSIVE */
+        .toast-text {
+            flex: 1;
+            color: #53647a;
+            overflow-wrap: anywhere;
+        }
 
-        @media (max-width: 768px) {
+        .toast-close {
+            background: none;
+            border: none;
+            color: #8492a6;
+            cursor: pointer;
+        }
+
+        /* TABLET */
+
+        @media (max-width: 991px) {
+
             .sidebar {
-                width: 70px;
-                padding: 25px 10px;
+                transform: translateX(-100%);
             }
 
-            .brand {
-                font-size: 0;
-                text-align: center;
-            }
-
-            .brand i {
-                font-size: 23px;
-                margin: 0;
-            }
-
-            .menu-label {
-                display: none;
-            }
-
-            .sidebar a {
-                justify-content: center;
-                padding: 13px 5px;
-                font-size: 0;
-            }
-
-            .sidebar a i {
-                font-size: 17px;
-                margin: 0;
-            }
-
-            .sidebar form button {
-                justify-content: center;
-                font-size: 0 !important;
-            }
-
-            .sidebar form button i {
-                font-size: 17px;
+            .sidebar.show {
+                transform: translateX(0);
             }
 
             .main-content {
-                margin-left: 70px;
-                padding: 20px 12px;
+                margin-left: 0;
+                padding: 25px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 576px) {
+
+            .main-content {
+                padding: 18px 12px;
+            }
+
+            .topbar {
+                gap: 8px;
+                margin-bottom: 25px;
+            }
+
+            .topbar-left {
+                gap: 10px;
             }
 
             .topbar h2 {
-                font-size: 20px;
+                font-size: 19px;
             }
 
-            .user-info span {
-                display: none;
+            .menu-toggle {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .user-info {
+                gap: 7px;
+                font-size: 12px;
+            }
+
+            .avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 15px;
+            }
+
+            .page-description {
+                font-size: 12px;
+                line-height: 1.5;
+            }
+
+            .stat-card {
+                padding: 18px;
+            }
+
+            .stat-card .icon {
+                width: 45px;
+                height: 45px;
+                font-size: 19px;
+            }
+
+            .stat-card h3 {
+                font-size: 23px;
             }
 
             .content-card {
-                padding: 15px;
+                padding: 16px 12px;
+                margin-top: 22px;
+            }
+
+            .content-card h5 {
+                font-size: 16px;
+            }
+
+            .toast-container-custom {
+                left: 12px;
+                right: 12px;
+                top: 12px;
+            }
+
+            .custom-toast {
+                min-width: 0;
+                max-width: 100%;
+                width: 100%;
+                padding: 13px;
+            }
+
+            footer {
+                font-size: 11px;
+                line-height: 1.6;
             }
         }
     </style>
@@ -338,9 +465,16 @@
 
 <body>
 
+<!-- SIDEBAR OVERLAY -->
+
+<div class="sidebar-overlay"
+     id="sidebarOverlay"
+     onclick="closeSidebar()"></div>
+
+
 <!-- SIDEBAR -->
 
-<aside class="sidebar">
+<aside class="sidebar" id="sidebar">
 
     <div class="brand">
         <i class="fas fa-book-open"></i>
@@ -383,7 +517,8 @@
         <i class="fas fa-right-to-bracket"></i> Login History
     </a>
 
-<a href="{% url 'activity_logs' %}">         <i class="fas fa-clock-rotate-left"></i> Activity Logs
+    <a href="{% url 'activity_logs' %}">
+        <i class="fas fa-clock-rotate-left"></i> Activity Logs
     </a>
 
     <div class="menu-label">ACCOUNT</div>
@@ -416,19 +551,35 @@
 
     <div class="topbar">
 
-        <div>
-            <h2>Login History</h2>
-            <p class="page-description">
-                Monitor successful and failed login attempts.
-            </p>
+        <div class="topbar-left">
+
+            <button class="menu-toggle"
+                    type="button"
+                    onclick="toggleSidebar()"
+                    aria-label="Toggle navigation">
+
+                <i class="fas fa-bars"></i>
+
+            </button>
+
+            <div>
+                <h2>Login History</h2>
+
+                <p class="page-description">
+                    Monitor successful and failed login attempts.
+                </p>
+            </div>
+
         </div>
 
         <div class="user-info">
+
             <div class="avatar">
                 <i class="fas fa-user-shield"></i>
             </div>
 
             <span>{{ request.user.username }}</span>
+
         </div>
 
     </div>
@@ -438,7 +589,8 @@
 
     <div class="row g-4">
 
-        <div class="col-md-4">
+        <div class="col-xl-4 col-md-4 col-sm-6">
+
             <div class="stat-card">
 
                 <div class="icon blue-icon">
@@ -446,13 +598,16 @@
                 </div>
 
                 <h3>{{ total_attempts }}</h3>
+
                 <p>Total Login Attempts</p>
 
             </div>
+
         </div>
 
 
-        <div class="col-md-4">
+        <div class="col-xl-4 col-md-4 col-sm-6">
+
             <div class="stat-card">
 
                 <div class="icon green-icon">
@@ -460,13 +615,16 @@
                 </div>
 
                 <h3>{{ successful_logins }}</h3>
+
                 <p>Successful Logins</p>
 
             </div>
+
         </div>
 
 
-        <div class="col-md-4">
+        <div class="col-xl-4 col-md-4 col-sm-6">
+
             <div class="stat-card">
 
                 <div class="icon red-icon">
@@ -474,9 +632,11 @@
                 </div>
 
                 <h3>{{ failed_logins }}</h3>
+
                 <p>Failed Login Attempts</p>
 
             </div>
+
         </div>
 
     </div>
@@ -524,17 +684,23 @@
                         </td>
 
                         <td>
+
                             {% if history.is_successful %}
+
                                 <span class="status success-status">
                                     <i class="fas fa-check-circle me-1"></i>
                                     Success
                                 </span>
+
                             {% else %}
+
                                 <span class="status failed-status">
                                     <i class="fas fa-times-circle me-1"></i>
                                     Failed
                                 </span>
+
                             {% endif %}
+
                         </td>
 
                         <td>
@@ -550,12 +716,19 @@
                     {% empty %}
 
                     <tr>
+
                         <td colspan="6">
+
                             <div class="empty-state">
+
                                 <i class="fas fa-history"></i>
+
                                 <p>No login history found.</p>
+
                             </div>
+
                         </td>
+
                     </tr>
 
                     {% endfor %}
@@ -578,34 +751,105 @@
 
 <!-- TOAST MESSAGES -->
 
-<div class="toast-container">
+{% if messages %}
 
-    {% if messages %}
+<div class="toast-container-custom">
 
-        {% for message in messages %}
+    {% for message in messages %}
 
-            <div class="custom-toast {% if message.tags == 'error' %}error{% endif %}">
-                {{ message }}
-            </div>
+    <div class="custom-toast {% if message.tags == 'error' %}error{% endif %}">
 
-        {% endfor %}
+        <div class="toast-text">
+            {{ message }}
+        </div>
 
-    {% endif %}
+        <button type="button"
+                class="toast-close"
+                onclick="this.parentElement.remove()">
+
+            <i class="fas fa-times"></i>
+
+        </button>
+
+    </div>
+
+    {% endfor %}
 
 </div>
 
+{% endif %}
+
+
+<!-- JAVASCRIPT -->
 
 <script>
-    setTimeout(function () {
-        document.querySelectorAll('.custom-toast').forEach(function (toast) {
+
+    // SIDEBAR TOGGLE
+
+    function toggleSidebar() {
+
+        document.getElementById('sidebar').classList.toggle('show');
+
+        document.getElementById('sidebarOverlay').classList.toggle('show');
+
+    }
+
+
+    // CLOSE SIDEBAR
+
+    function closeSidebar() {
+
+        document.getElementById('sidebar').classList.remove('show');
+
+        document.getElementById('sidebarOverlay').classList.remove('show');
+
+    }
+
+
+    // CLOSE SIDEBAR AFTER CLICKING LINK
+
+    document.querySelectorAll('.sidebar a').forEach(function(link) {
+
+        link.addEventListener('click', function() {
+
+            if (window.innerWidth <= 991) {
+                closeSidebar();
+            }
+
+        });
+
+    });
+
+
+    // CLOSE SIDEBAR WHEN RESIZING TO DESKTOP
+
+    window.addEventListener('resize', function() {
+
+        if (window.innerWidth > 991) {
+            closeSidebar();
+        }
+
+    });
+
+
+    // AUTO HIDE DJANGO MESSAGES
+
+    setTimeout(function() {
+
+        document.querySelectorAll('.custom-toast').forEach(function(toast) {
+
             toast.style.transition = '0.5s';
             toast.style.opacity = '0';
+            toast.style.transform = 'translateX(30px)';
 
-            setTimeout(function () {
+            setTimeout(function() {
                 toast.remove();
             }, 500);
+
         });
+
     }, 3000);
+
 </script>
 
 </body>

@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -25,13 +24,14 @@
             font-family: Arial, sans-serif;
             background: #f4f7fc;
             color: #263449;
+            overflow-x: hidden;
         }
 
         /* NAVBAR */
 
         .navbar {
             background: #102b50;
-            padding: 16px 7%;
+            padding: 15px 7%;
         }
 
         .navbar-brand {
@@ -54,6 +54,7 @@
         }
 
         .nav-btn {
+            display: inline-block;
             background: #2879d9;
             color: white !important;
             padding: 9px 18px;
@@ -65,29 +66,32 @@
             background: #1c62b5;
         }
 
+        .navbar-toggler {
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        .navbar-toggler:focus {
+            box-shadow: none;
+        }
+
         /* HERO */
 
         .hero {
-            background: linear-gradient(
-                120deg,
-                #102b50,
-                #245b96
-            );
-
+            background: linear-gradient(120deg, #102b50, #245b96);
             color: white;
             padding: 85px 20px;
             text-align: center;
         }
 
         .hero h1 {
-            font-size: 42px;
+            font-size: clamp(27px, 4vw, 42px);
             font-weight: bold;
             margin-bottom: 18px;
         }
 
         .hero p {
             color: #dce8f7;
-            font-size: 17px;
+            font-size: 16px;
             margin-bottom: 30px;
         }
 
@@ -102,6 +106,8 @@
         }
 
         .hero-search input {
+            flex: 1;
+            min-width: 0;
             border: none;
             outline: none;
             box-shadow: none !important;
@@ -114,6 +120,7 @@
             border: none;
             padding: 12px 25px;
             border-radius: 7px;
+            white-space: nowrap;
         }
 
         .hero-search button:hover {
@@ -133,7 +140,7 @@
 
         .section-title h2 {
             color: #18365d;
-            font-size: 28px;
+            font-size: clamp(22px, 3vw, 28px);
             font-weight: bold;
         }
 
@@ -179,6 +186,7 @@
             font-size: 16px;
             font-weight: bold;
             margin: 0;
+            overflow-wrap: anywhere;
         }
 
         /* BOOK CARD */
@@ -190,6 +198,8 @@
             overflow: hidden;
             box-shadow: 0 3px 15px rgba(0,0,0,0.05);
             transition: 0.2s;
+            display: flex;
+            flex-direction: column;
         }
 
         .book-card:hover {
@@ -200,8 +210,9 @@
         .book-cover {
             width: 100%;
             height: 230px;
-            object-fit: cover;
+            object-fit: contain;
             background: #e9eff7;
+            display: block;
         }
 
         .no-cover {
@@ -210,25 +221,36 @@
             display: flex;
             justify-content: center;
             align-items: center;
+            flex-direction: column;
             color: #91a7c4;
-            font-size: 50px;
+            font-size: 40px;
+        }
+
+        .no-cover span {
+            font-size: 12px;
+            margin-top: 8px;
         }
 
         .book-info {
             padding: 18px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
         }
 
         .book-info h5 {
             color: #18365d;
-            font-size: 17px;
+            font-size: 16px;
             font-weight: bold;
             min-height: 40px;
+            overflow-wrap: anywhere;
         }
 
         .book-info p {
             color: #758399;
             font-size: 13px;
-            margin-bottom: 8px;
+            margin-bottom: 9px;
+            overflow-wrap: anywhere;
         }
 
         .book-info i {
@@ -244,7 +266,7 @@
             padding: 10px;
             border-radius: 7px;
             text-decoration: none;
-            margin-top: 15px;
+            margin-top: auto;
             font-size: 13px;
         }
 
@@ -316,24 +338,151 @@
             margin-bottom: 15px;
         }
 
-        /* RESPONSIVE */
+        /* TABLET */
 
-        @media (max-width: 768px) {
+        @media (max-width: 992px) {
 
-            .hero h1 {
-                font-size: 30px;
+            .navbar {
+                padding: 14px 4%;
             }
 
             .section {
-                padding: 45px 5%;
+                padding: 50px 5%;
+            }
+
+            .book-cover,
+            .no-cover {
+                height: 210px;
+            }
+
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 768px) {
+
+            .hero {
+                padding: 60px 18px;
+            }
+
+            .hero p {
+                font-size: 14px;
             }
 
             .hero-search {
                 flex-direction: column;
+                padding: 10px;
+            }
+
+            .hero-search input {
+                width: 100%;
             }
 
             .hero-search button {
                 width: 100%;
+            }
+
+            .section {
+                padding: 40px 4%;
+            }
+
+            .category-card {
+                padding: 23px 10px;
+            }
+
+            .category-card i {
+                font-size: 26px;
+            }
+
+            .category-card h5 {
+                font-size: 14px;
+            }
+
+            .book-cover,
+            .no-cover {
+                height: 190px;
+            }
+
+            .book-info {
+                padding: 13px;
+            }
+
+            .book-info h5 {
+                font-size: 14px;
+                min-height: 35px;
+            }
+
+            .book-info p {
+                font-size: 12px;
+            }
+
+            .detail-btn {
+                padding: 9px 5px;
+                font-size: 12px;
+            }
+
+            .about-section {
+                padding: 45px 5%;
+            }
+
+        }
+
+        /* SMALL MOBILE */
+
+        @media (max-width: 480px) {
+
+            .navbar-brand {
+                font-size: 19px;
+            }
+
+            .hero {
+                padding: 48px 14px;
+            }
+
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .section {
+                padding: 35px 12px;
+            }
+
+            .section-title {
+                margin-bottom: 25px;
+            }
+
+            .section-title h2 {
+                font-size: 21px;
+            }
+
+            .book-cover,
+            .no-cover {
+                height: 155px;
+            }
+
+            .book-info {
+                padding: 11px;
+            }
+
+            .book-info h5 {
+                font-size: 13px;
+            }
+
+            .book-info p {
+                font-size: 11px;
+            }
+
+            .category-card {
+                padding: 20px 8px;
+            }
+
+            .category-card h5 {
+                font-size: 13px;
+            }
+
+            .view-all {
+                padding: 10px 18px;
+                font-size: 13px;
             }
 
         }
@@ -359,7 +508,10 @@
         <button class="navbar-toggler"
                 type="button"
                 data-bs-toggle="collapse"
-                data-bs-target="#navbarMenu">
+                data-bs-target="#navbarMenu"
+                aria-controls="navbarMenu"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
 
             <span class="navbar-toggler-icon"></span>
 
@@ -438,7 +590,7 @@
                         </a>
                     </li>
 
-                    <li class="nav-item">
+                    <li class="nav-item mt-2 mt-lg-0">
                         <a class="nav-btn"
                            href="{% url 'register' %}">
                             Register
@@ -460,9 +612,7 @@
 
 <section class="hero">
 
-    <h1>
-        Discover a World of Knowledge
-    </h1>
+    <h1>Discover a World of Knowledge</h1>
 
     <p>
         Explore books, learn new things and expand your knowledge.
@@ -502,13 +652,11 @@
 
         <h2>Explore Categories</h2>
 
-        <p>
-            Find books based on your interests.
-        </p>
+        <p>Find books based on your interests.</p>
 
     </div>
 
-    <div class="row g-4">
+    <div class="row g-3">
 
         <div class="col-6 col-md-4 col-lg-3">
 
@@ -541,11 +689,9 @@
         {% empty %}
 
         <div class="col-12">
-
             <div class="empty-message">
                 No categories available.
             </div>
-
         </div>
 
         {% endfor %}
@@ -556,6 +702,7 @@
 
 
 {% if search_query or selected_category %}
+
 
 <!-- FILTERED / SEARCH BOOKS -->
 
@@ -585,24 +732,26 @@
 
     </div>
 
-    <div class="row g-4">
+    <div class="row g-3">
 
         {% for book in books %}
 
-        <div class="col-md-6 col-lg-4">
+        <div class="col-6 col-md-6 col-lg-4">
 
             <div class="book-card">
 
                 {% if book.cover_image %}
 
-                    <img src="{{ book.cover_image.url }}"
+                    <img src="{% url 'public_book_cover' book.pk %}"
                          class="book-cover"
-                         alt="{{ book.title }}">
+                         alt="{{ book.title }}"
+                         loading="lazy">
 
                 {% else %}
 
                     <div class="no-cover">
                         <i class="fas fa-book"></i>
+                        <span>No Cover</span>
                     </div>
 
                 {% endif %}
@@ -638,19 +787,19 @@
 
                     {% if user.is_authenticated and user.is_staff %}
 
-    <a href="{% url 'admin_book_detail' book.pk %}"
-    class="detail-btn">
-        View Details
-    </a>
+                        <a href="{% url 'admin_book_detail' book.pk %}"
+                           class="detail-btn">
+                            View Details
+                        </a>
 
-{% else %}
+                    {% else %}
 
-    <a href="{% url 'user_book_detail' book.pk %}"
-    class="detail-btn">
-        View Details
-    </a>
+                        <a href="{% url 'user_book_detail' book.pk %}"
+                           class="detail-btn">
+                            View Details
+                        </a>
 
-{% endif %}
+                    {% endif %}
 
                 </div>
 
@@ -709,30 +858,30 @@
             Latest Books
         </h2>
 
-        <p>
-            Recently added books in our library.
-        </p>
+        <p>Recently added books in our library.</p>
 
     </div>
 
-    <div class="row g-4">
+    <div class="row g-3">
 
         {% for book in latest_books %}
 
-        <div class="col-md-6 col-lg-4">
+        <div class="col-6 col-md-6 col-lg-4">
 
             <div class="book-card">
 
                 {% if book.cover_image %}
 
-                    <img src="{{ book.cover_image.url }}"
+                    <img src="{% url 'public_book_cover' book.pk %}"
                          class="book-cover"
-                         alt="{{ book.title }}">
+                         alt="{{ book.title }}"
+                         loading="lazy">
 
                 {% else %}
 
                     <div class="no-cover">
                         <i class="fas fa-book"></i>
+                        <span>No Cover</span>
                     </div>
 
                 {% endif %}
@@ -758,19 +907,19 @@
 
                     {% if user.is_authenticated and user.is_staff %}
 
-    <a href="{% url 'admin_book_detail' book.pk %}"
-    class="detail-btn">
-        View Details
-    </a>
+                        <a href="{% url 'admin_book_detail' book.pk %}"
+                           class="detail-btn">
+                            View Details
+                        </a>
 
-{% else %}
+                    {% else %}
 
-    <a href="{% url 'user_book_detail' book.pk %}"
-    class="detail-btn">
-        View Details
-    </a>
+                        <a href="{% url 'user_book_detail' book.pk %}"
+                           class="detail-btn">
+                            View Details
+                        </a>
 
-{% endif %}
+                    {% endif %}
 
                 </div>
 
@@ -783,6 +932,7 @@
         <div class="col-12">
 
             <div class="empty-message">
+                <i class="fas fa-book d-block"></i>
                 No published books available yet.
             </div>
 
@@ -794,10 +944,13 @@
 
     <div class="text-center mt-4">
 
-        <a href="{% url 'home' %}#categories" class="view-all">
-    View All Books
-    <i class="fas fa-arrow-right ms-2"></i>
-</a>
+        <a href="{% url 'home' %}#categories"
+           class="view-all">
+
+            View All Books
+            <i class="fas fa-arrow-right ms-2"></i>
+
+        </a>
 
     </div>
 
@@ -815,30 +968,30 @@
             Popular Books
         </h2>
 
-        <p>
-            Books with the highest reading activity.
-        </p>
+        <p>Books with the highest reading activity.</p>
 
     </div>
 
-    <div class="row g-4">
+    <div class="row g-3">
 
         {% for book in popular_books %}
 
-        <div class="col-md-6 col-lg-4">
+        <div class="col-6 col-md-6 col-lg-4">
 
             <div class="book-card">
 
                 {% if book.cover_image %}
 
-                    <img src="{{ book.cover_image.url }}"
+                    <img src="{% url 'public_book_cover' book.pk %}"
                          class="book-cover"
-                         alt="{{ book.title }}">
+                         alt="{{ book.title }}"
+                         loading="lazy">
 
                 {% else %}
 
                     <div class="no-cover">
                         <i class="fas fa-book"></i>
+                        <span>No Cover</span>
                     </div>
 
                 {% endif %}
@@ -864,19 +1017,19 @@
 
                     {% if user.is_authenticated and user.is_staff %}
 
-    <a href="{% url 'admin_book_detail' book.pk %}"
-    class="detail-btn">
-        View Details
-    </a>
+                        <a href="{% url 'admin_book_detail' book.pk %}"
+                           class="detail-btn">
+                            View Details
+                        </a>
 
-{% else %}
+                    {% else %}
 
-    <a href="{% url 'user_book_detail' book.pk %}"
-    class="detail-btn">
-        View Details
-    </a>
+                        <a href="{% url 'user_book_detail' book.pk %}"
+                           class="detail-btn">
+                            View Details
+                        </a>
 
-{% endif %}
+                    {% endif %}
 
                 </div>
 
@@ -889,6 +1042,7 @@
         <div class="col-12">
 
             <div class="empty-message">
+                <i class="fas fa-fire d-block"></i>
                 No popular books available yet.
             </div>
 
@@ -932,8 +1086,7 @@
 </footer>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 

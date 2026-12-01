@@ -14,7 +14,6 @@
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -27,7 +26,6 @@
         }
 
         /* SIDEBAR */
-
         .sidebar {
             width: 250px;
             height: 100vh;
@@ -38,6 +36,8 @@
             padding: 25px 15px;
             color: white;
             overflow-y: auto;
+            z-index: 1000;
+            transition: transform 0.3s ease;
         }
 
         .sidebar-brand {
@@ -133,28 +133,56 @@
             color: white;
         }
 
-        /* MAIN CONTENT */
+        /* SIDEBAR OVERLAY */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 999;
+        }
 
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        /* MAIN CONTENT */
         .main-content {
             margin-left: 250px;
             width: calc(100% - 250px);
             min-height: 100vh;
-            padding: 40px 5%;
+            padding: 35px 5%;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: #102b50;
+            color: white;
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            font-size: 18px;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
         }
 
         .page-title {
             color: #243b64;
             font-weight: bold;
-            margin-bottom: 25px;
+            margin: 0;
+            font-size: 27px;
         }
 
-        .content-card {
-            background: white;
-            border-radius: 12px;
-            padding: 25px;
-            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
-        }
-
+        /* SUMMARY CARD */
         .summary-card {
             background: white;
             border-radius: 12px;
@@ -169,6 +197,7 @@
         .summary-icon {
             width: 55px;
             height: 55px;
+            min-width: 55px;
             border-radius: 10px;
             background: #e6efff;
             color: #315b9a;
@@ -189,6 +218,32 @@
             color: #778397;
         }
 
+        /* CONTENT CARD */
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .section-title {
+            color: #243b64;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        /* TABLE */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table {
+            min-width: 850px;
+            margin-bottom: 0;
+        }
+
         .table thead th {
             background: #f0f4fa;
             color: #243b64;
@@ -205,6 +260,7 @@
         .book-title {
             color: #243b64;
             font-weight: 600;
+            min-width: 150px;
         }
 
         .view-btn {
@@ -215,6 +271,8 @@
             border-radius: 6px;
             font-size: 13px;
             display: inline-block;
+            white-space: nowrap;
+            transition: 0.2s;
         }
 
         .view-btn:hover {
@@ -222,6 +280,7 @@
             color: white;
         }
 
+        /* EMPTY STATE */
         .empty-state {
             text-align: center;
             padding: 55px 15px;
@@ -239,61 +298,93 @@
             font-weight: bold;
         }
 
-        /* RESPONSIVE */
-
-        @media (max-width: 576px) {
+        /* TABLET AND MOBILE */
+        @media (max-width: 991px) {
 
             .sidebar {
-                width: 70px;
-                padding: 20px 8px;
+                transform: translateX(-100%);
             }
 
-            .sidebar-brand {
-                font-size: 0;
-            }
-
-            .sidebar-brand i {
-                font-size: 22px;
-            }
-
-            .menu-title {
-                display: none;
-            }
-
-            .sidebar-menu a,
-            .sidebar-bottom a,
-            .sidebar-bottom .logout-link {
-                justify-content: center;
-                font-size: 0;
-                padding: 14px 5px;
-            }
-
-            .sidebar-menu a i,
-            .sidebar-bottom a i,
-            .sidebar-bottom .logout-link i {
-                font-size: 18px;
+            .sidebar.show {
+                transform: translateX(0);
             }
 
             .main-content {
-                margin-left: 70px;
-                width: calc(100% - 70px);
-                padding: 25px 20px;
+                margin-left: 0;
+                width: 100%;
+                padding: 25px;
             }
 
-            .content-card {
-                padding: 15px;
+            .menu-toggle {
+                display: inline-flex;
+            }
+
+            .page-title {
+                font-size: 24px;
             }
         }
 
-    </style>
+        /* SMALL MOBILE */
+        @media (max-width: 576px) {
 
+            .main-content {
+                padding: 18px 13px;
+            }
+
+            .topbar {
+                gap: 12px;
+                margin-bottom: 20px;
+            }
+
+            .page-title {
+                font-size: 20px;
+            }
+
+            .summary-card {
+                padding: 17px;
+                gap: 13px;
+                margin-bottom: 18px;
+            }
+
+            .summary-icon {
+                width: 48px;
+                height: 48px;
+                min-width: 48px;
+                font-size: 20px;
+            }
+
+            .summary-card h3 {
+                font-size: 23px;
+            }
+
+            .summary-card p {
+                font-size: 13px;
+            }
+
+            .content-card {
+                padding: 16px 12px;
+            }
+
+            .section-title {
+                font-size: 17px;
+                margin-bottom: 16px;
+            }
+
+            .empty-state {
+                padding: 40px 10px;
+            }
+
+            .empty-state i {
+                font-size: 45px;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
 <!-- SIDEBAR -->
-
-<div class="sidebar">
+<div class="sidebar" id="sidebar">
 
     <div class="sidebar-brand">
         <i class="fas fa-book-open me-2"></i>
@@ -346,14 +437,9 @@
 
         <form method="POST" action="{% url 'logout' %}">
             {% csrf_token %}
-            <button type="submit"
-                    class="logout-link"
-                    style="width:100%; background:none; border:none;
-                           text-align:left; cursor:pointer;
-                           display:flex; align-items:center; gap:13px;
-                           padding:13px 14px; border-radius:9px;
-                           font-size:14px;">
-                <i class="fas fa-sign-out-alt" style="width:20px;"></i>
+
+            <button type="submit" class="logout-link">
+                <i class="fas fa-sign-out-alt"></i>
                 Logout
             </button>
         </form>
@@ -363,17 +449,29 @@
 </div>
 
 
-<!-- MAIN CONTENT -->
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
 
+
+<!-- MAIN CONTENT -->
 <div class="main-content">
 
-    <h2 class="page-title">
-        <i class="fas fa-history me-2"></i>
-        Reading History
-    </h2>
+    <!-- TOPBAR -->
+    <div class="topbar">
+
+        <button class="menu-toggle" id="menuToggle" type="button">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <h2 class="page-title">
+            <i class="fas fa-history me-2"></i>
+            Reading History
+        </h2>
+
+    </div>
+
 
     <!-- SUMMARY CARD -->
-
     <div class="summary-card">
 
         <div class="summary-icon">
@@ -389,10 +487,9 @@
 
 
     <!-- READING HISTORY TABLE -->
-
     <div class="content-card">
 
-        <h5 class="fw-bold mb-4" style="color:#243b64;">
+        <h5 class="section-title">
             My Reading Records
         </h5>
 
@@ -444,8 +541,10 @@
                                 <td>
                                     <a href="{% url 'user_book_detail' item.book.pk %}"
                                        class="view-btn">
+
                                         <i class="fas fa-eye me-1"></i>
                                         View Book
+
                                     </a>
                                 </td>
 
@@ -471,8 +570,10 @@
 
                 <a href="{% url 'user_book_list' %}"
                    class="view-btn mt-2">
+
                     <i class="fas fa-book me-1"></i>
                     Browse Books
+
                 </a>
 
             </div>
@@ -482,6 +583,34 @@
     </div>
 
 </div>
+
+
+<!-- SIDEBAR JAVASCRIPT -->
+<script>
+    const sidebar = document.getElementById('sidebar');
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    function openSidebar() {
+        sidebar.classList.add('show');
+        sidebarOverlay.classList.add('show');
+    }
+
+    function closeSidebar() {
+        sidebar.classList.remove('show');
+        sidebarOverlay.classList.remove('show');
+    }
+
+    menuToggle.addEventListener('click', function () {
+        if (sidebar.classList.contains('show')) {
+            closeSidebar();
+        } else {
+            openSidebar();
+        }
+    });
+
+    sidebarOverlay.addEventListener('click', closeSidebar);
+</script>
 
 </body>
 </html>

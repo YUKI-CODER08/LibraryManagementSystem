@@ -14,7 +14,6 @@
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
     <style>
-
         * {
             box-sizing: border-box;
         }
@@ -24,6 +23,7 @@
             font-family: Arial, sans-serif;
             background: #f4f7fc;
             color: #263449;
+            overflow-x: hidden;
         }
 
         /* SIDEBAR */
@@ -38,6 +38,8 @@
             padding: 25px 15px;
             color: white;
             overflow-y: auto;
+            z-index: 1050;
+            transition: transform 0.3s ease;
         }
 
         .sidebar-brand {
@@ -65,7 +67,8 @@
             margin-top: 20px;
         }
 
-        .sidebar-menu a {
+        .sidebar-menu a,
+        .sidebar-bottom a {
             display: flex;
             align-items: center;
             gap: 13px;
@@ -78,13 +81,15 @@
             font-size: 14px;
         }
 
-        .sidebar-menu a i {
+        .sidebar-menu a i,
+        .sidebar-bottom a i {
             width: 20px;
             text-align: center;
         }
 
         .sidebar-menu a:hover,
-        .sidebar-menu a.active {
+        .sidebar-menu a.active,
+        .sidebar-bottom a:hover {
             background: #2879d9;
             color: white;
         }
@@ -95,30 +100,20 @@
             border-top: 1px solid rgba(255,255,255,0.15);
         }
 
-        .sidebar-bottom a {
+        .sidebar-bottom .logout-link {
             display: flex;
             align-items: center;
             gap: 13px;
-            color: #c8d5e7;
-            text-decoration: none;
+            width: 100%;
+            color: #ff9eae;
+            background: none;
+            border: none;
+            text-align: left;
             padding: 13px 14px;
             border-radius: 9px;
-            margin-bottom: 5px;
             font-size: 14px;
-        }
-
-        .sidebar-bottom a i {
-            width: 20px;
-            text-align: center;
-        }
-
-        .sidebar-bottom a:hover {
-            background: #2879d9;
-            color: white;
-        }
-
-        .sidebar-bottom .logout-link {
-            color: #ff9eae;
+            cursor: pointer;
+            transition: 0.2s;
         }
 
         .sidebar-bottom .logout-link:hover {
@@ -126,11 +121,32 @@
             color: white;
         }
 
+        .sidebar-bottom .logout-link i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* MOBILE OVERLAY */
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 1040;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
         /* MAIN CONTENT */
 
         .main-content {
             margin-left: 250px;
             padding: 30px;
+            min-height: 100vh;
+            transition: margin-left 0.3s ease;
         }
 
         /* TOPBAR */
@@ -139,7 +155,14 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
             margin-bottom: 30px;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
         .topbar h3 {
@@ -149,16 +172,34 @@
             margin: 0;
         }
 
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: none;
+            border-radius: 8px;
+            background: #2879d9;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
         .user-info {
             display: flex;
             align-items: center;
             gap: 12px;
             color: #52647a;
+            min-width: 0;
+        }
+
+        .user-info span {
+            overflow-wrap: anywhere;
         }
 
         .user-avatar {
             width: 42px;
             height: 42px;
+            flex-shrink: 0;
             background: #2879d9;
             color: white;
             border-radius: 50%;
@@ -178,11 +219,13 @@
             color: #18365d;
             font-size: 25px;
             font-weight: bold;
+            overflow-wrap: anywhere;
         }
 
         .welcome-section p {
             color: #758399;
             margin-top: 8px;
+            line-height: 1.6;
         }
 
         /* STATISTIC CARDS */
@@ -241,6 +284,7 @@
             color: #18365d;
             font-weight: bold;
             margin: 0;
+            overflow-wrap: anywhere;
         }
 
         /* CONTENT CARD */
@@ -263,6 +307,7 @@
 
         .table {
             margin-bottom: 0;
+            min-width: 650px;
         }
 
         .table thead th {
@@ -282,15 +327,17 @@
         }
 
         .book-cover {
-            width: 42px;
-            height: 55px;
+            width: 48px;
+            height: 65px;
             object-fit: cover;
             border-radius: 5px;
+            display: block;
+            background: #e9eff7;
         }
 
         .no-cover {
-            width: 42px;
-            height: 55px;
+            width: 48px;
+            height: 65px;
             background: #e9eff7;
             color: #8b9bb0;
             display: flex;
@@ -300,11 +347,13 @@
         }
 
         .status-badge {
+            display: inline-block;
             background: #e2f7ed;
             color: #21865a;
             padding: 5px 10px;
             border-radius: 20px;
             font-size: 12px;
+            white-space: nowrap;
         }
 
         .empty-message {
@@ -313,363 +362,453 @@
             padding: 25px;
         }
 
-        /* RESPONSIVE */
+        /* TABLET */
 
-        @media (max-width: 768px) {
+        @media (max-width: 991px) {
 
             .sidebar {
-                width: 210px;
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
             }
 
             .main-content {
-                margin-left: 210px;
-                padding: 20px;
+                margin-left: 0;
+                padding: 25px;
             }
 
+            .menu-toggle {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
         }
+
+        /* MOBILE */
 
         @media (max-width: 576px) {
 
-            .sidebar {
-                width: 70px;
-                padding: 20px 8px;
-            }
-
-            .sidebar-brand {
-                font-size: 0;
-            }
-
-            .sidebar-brand i {
-                font-size: 22px;
-            }
-
-            .menu-title {
-                display: none;
-            }
-
-            .sidebar-menu a,
-            .sidebar-bottom a {
-                justify-content: center;
-                font-size: 0;
-                padding: 14px 5px;
-            }
-
-            .sidebar-menu a i,
-            .sidebar-bottom a i {
-                font-size: 18px;
-            }
-
             .main-content {
-                margin-left: 70px;
                 padding: 15px;
+            }
+
+            .topbar {
+                margin-bottom: 22px;
+                gap: 8px;
             }
 
             .topbar h3 {
                 font-size: 19px;
             }
 
-            .user-info span {
-                font-size: 12px;
+            .user-info {
+                gap: 7px;
             }
 
-        }
+            .user-info span {
+                font-size: 12px;
+                max-width: 90px;
+                overflow-wrap: anywhere;
+            }
 
+            .user-avatar {
+                width: 35px;
+                height: 35px;
+                font-size: 15px;
+            }
+
+            .menu-toggle {
+                width: 38px;
+                height: 38px;
+                font-size: 16px;
+            }
+
+            .welcome-section h2 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+
+            .welcome-section p {
+                font-size: 13px;
+            }
+
+            .stat-card {
+                padding: 17px;
+            }
+
+            .stat-icon {
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+                margin-bottom: 13px;
+            }
+
+            .stat-card h6 {
+                font-size: 13px;
+            }
+
+            .stat-card h3 {
+                font-size: 22px;
+            }
+
+            .content-card {
+                padding: 17px;
+                margin-top: 22px;
+            }
+
+            .content-card h5 {
+                font-size: 16px;
+            }
+
+            .table thead th,
+            .table tbody td {
+                padding: 11px;
+                font-size: 12px;
+            }
+        }
     </style>
 
 </head>
 
 <body>
 
-<!-- SIDEBAR -->
+    <!-- SIDEBAR -->
 
-<div class="sidebar">
+    <div class="sidebar" id="sidebar">
 
-    <div class="sidebar-brand">
-
-        <i class="fas fa-book-open me-2"></i>
-        Digital Library
-
-    </div>
-
-    <div class="sidebar-menu">
-
-        <div class="menu-title">
-            MAIN MENU
+        <div class="sidebar-brand">
+            <i class="fas fa-book-open me-2"></i>
+            Digital Library
         </div>
 
-        <a href="{% url 'user_dashboard' %}" class="active">
-            <i class="fas fa-chart-pie"></i>
-            Dashboard
-        </a>
+        <div class="sidebar-menu">
 
-        <a href="{% url 'user_book_list' %}">
-            <i class="fas fa-book"></i>
-            Browse Books
-        </a>
+            <div class="menu-title">
+                MAIN MENU
+            </div>
 
-        <a href="{% url 'user_reading_history' %}">
-            <i class="fas fa-book-reader"></i>
-            Reading History
-        </a>
+            <a href="{% url 'user_dashboard' %}" class="active">
+                <i class="fas fa-chart-pie"></i>
+                Dashboard
+            </a>
 
-        <a href="{% url 'user_download_history' %}">
-            <i class="fas fa-download"></i>
-            Download History
-        </a>
+            <a href="{% url 'user_book_list' %}">
+                <i class="fas fa-book"></i>
+                Browse Books
+            </a>
 
-        <a href="{% url 'user_profile' %}">
-            <i class="fas fa-user"></i>
-            My Profile
-        </a>
+            <a href="{% url 'user_reading_history' %}">
+                <i class="fas fa-book-reader"></i>
+                Reading History
+            </a>
 
-    </div>
+            <a href="{% url 'user_download_history' %}">
+                <i class="fas fa-download"></i>
+                Download History
+            </a>
 
-    <div class="sidebar-bottom">
-
-        <div class="menu-title">
-            ACCOUNT
-        </div>
-
-        <a href="{% url 'home' %}">
-            <i class="fas fa-home"></i>
-            Home Page
-        </a>
-
-    <form method="POST" action="{% url 'logout' %}">
-            {% csrf_token %}
-            <button type="submit"
-                    class="logout-link"
-                    style="width:100%; background:none; border:none;
-                           text-align:left; cursor:pointer;
-                           display:flex; align-items:center; gap:13px;
-                           padding:13px 14px; border-radius:9px;
-                           font-size:14px;">
-                <i class="fas fa-sign-out-alt" style="width:20px;"></i>
-                Logout
-            </button>
-        </form>
-
-    </div>
-
-</div>
-
-
-<!-- MAIN CONTENT -->
-
-<div class="main-content">
-
-    <!-- TOPBAR -->
-
-    <div class="topbar">
-
-        <h3>User Dashboard</h3>
-
-        <div class="user-info">
-
-            <div class="user-avatar">
+            <a href="{% url 'user_profile' %}">
                 <i class="fas fa-user"></i>
+                My Profile
+            </a>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <div class="menu-title">
+                ACCOUNT
             </div>
 
-            <span>{{ request.user.username }}</span>
+            <a href="{% url 'home' %}">
+                <i class="fas fa-home"></i>
+                Home Page
+            </a>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="logout-link">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Logout
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- SIDEBAR OVERLAY -->
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+    <!-- MAIN CONTENT -->
+
+    <div class="main-content">
+
+        <!-- TOPBAR -->
+
+        <div class="topbar">
+
+            <div class="topbar-left">
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        type="button"
+                        aria-label="Open menu">
+
+                    <i class="fas fa-bars"></i>
+
+                </button>
+
+                <h3>User Dashboard</h3>
+
+            </div>
+
+            <div class="user-info">
+
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+
+                <span>{{ request.user.username }}</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME SECTION -->
+
+        <div class="welcome-section">
+
+            <h2>
+                Welcome Back, {{ request.user.username }}!
+            </h2>
+
+            <p>
+                Explore your digital library and continue your learning journey.
+            </p>
+
+        </div>
+
+
+        <!-- STATISTICS CARDS -->
+
+        <div class="row g-4">
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-blue">
+                        <i class="fas fa-book"></i>
+                    </div>
+
+                    <h6>Available Books</h6>
+
+                    <h3>{{ total_books }}</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-green">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+
+                    <h6>Books Read</h6>
+
+                    <h3>{{ books_read }}</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-orange">
+                        <i class="fas fa-download"></i>
+                    </div>
+
+                    <h6>Books Downloaded</h6>
+
+                    <h3>{{ books_downloaded }}</h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-xl-3">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon icon-purple">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+
+                    <h6>Account Status</h6>
+
+                    <h3>{{ account_status }}</h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECENTLY ADDED BOOKS -->
+
+        <div class="content-card">
+
+            <h5>
+                <i class="fas fa-book me-2"></i>
+                Recently Added Books
+            </h5>
+
+            <div class="table-responsive">
+
+                <table class="table table-hover align-middle">
+
+                    <thead>
+
+                        <tr>
+                            <th>No.</th>
+                            <th>Cover</th>
+                            <th>Book Title</th>
+                            <th>Language</th>
+                            <th>Pages</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for book in recent_books %}
+
+                        <tr>
+
+                            <td>{{ forloop.counter }}</td>
+
+                            <!-- BOOK COVER -->
+
+                            <td>
+
+                                {% if book.cover_image %}
+
+                                    <img src="{% url 'public_book_cover' book.pk %}"
+                                         class="book-cover"
+                                         alt="{{ book.title }}">
+
+                                {% else %}
+
+                                    <div class="no-cover">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+                                {{ book.title }}
+                            </td>
+
+                            <td>
+                                {{ book.language }}
+                            </td>
+
+                            <td>
+                                {{ book.pages }}
+                            </td>
+
+                            <td>
+                                <span class="status-badge">
+                                    Published
+                                </span>
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+
+                            <td colspan="6" class="empty-message">
+
+                                <i class="fas fa-book-open me-2"></i>
+                                No books available yet.
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
 
         </div>
 
     </div>
 
 
-    <!-- WELCOME SECTION -->
+    <!-- JAVASCRIPT -->
 
-    <div class="welcome-section">
+    <script>
 
-        <h2>
-            Welcome Back, {{ request.user.username }}!
-        </h2>
+        const sidebar = document.getElementById('sidebar');
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
 
-        <p>
-            Explore your digital library and continue your learning journey.
-        </p>
+        function openSidebar() {
+            sidebar.classList.add('show');
+            sidebarOverlay.classList.add('show');
+        }
 
-    </div>
+        function closeSidebar() {
+            sidebar.classList.remove('show');
+            sidebarOverlay.classList.remove('show');
+        }
 
+        menuToggle.addEventListener('click', function () {
 
-    <!-- STATISTICS CARDS -->
+            if (sidebar.classList.contains('show')) {
+                closeSidebar();
+            } else {
+                openSidebar();
+            }
 
-    <div class="row g-4">
+        });
 
-        <!-- AVAILABLE BOOKS -->
+        sidebarOverlay.addEventListener('click', closeSidebar);
 
-        <div class="col-md-6 col-xl-3">
+        window.addEventListener('resize', function () {
 
-            <div class="stat-card">
+            if (window.innerWidth > 991) {
+                closeSidebar();
+            }
 
-                <div class="stat-icon icon-blue">
-                    <i class="fas fa-book"></i>
-                </div>
+        });
 
-                <h6>Available Books</h6>
-
-                <h3>{{ total_books }}</h3>
-
-            </div>
-
-        </div>
-
-
-        <!-- BOOKS READ -->
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="stat-card">
-
-                <div class="stat-icon icon-green">
-                    <i class="fas fa-book-reader"></i>
-                </div>
-
-                <h6>Books Read</h6>
-
-                <h3>{{ books_read }}</h3>
-
-            </div>
-
-        </div>
-
-
-        <!-- BOOKS DOWNLOADED -->
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="stat-card">
-
-                <div class="stat-icon icon-orange">
-                    <i class="fas fa-download"></i>
-                </div>
-
-                <h6>Books Downloaded</h6>
-
-                <h3>{{ books_downloaded }}</h3>
-
-            </div>
-
-        </div>
-
-
-        <!-- ACCOUNT STATUS -->
-
-        <div class="col-md-6 col-xl-3">
-
-            <div class="stat-card">
-
-                <div class="stat-icon icon-purple">
-                    <i class="fas fa-user-check"></i>
-                </div>
-
-                <h6>Account Status</h6>
-
-                <h3>{{ account_status }}</h3>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- RECENTLY ADDED BOOKS -->
-
-    <div class="content-card">
-
-        <h5>
-            <i class="fas fa-book me-2"></i>
-            Recently Added Books
-        </h5>
-
-        <div class="table-responsive">
-
-            <table class="table table-hover align-middle">
-
-                <thead>
-
-                    <tr>
-                        <th>No.</th>
-                        <th>Cover</th>
-                        <th>Book Title</th>
-                        <th>Language</th>
-                        <th>Pages</th>
-                        <th>Status</th>
-                    </tr>
-
-                </thead>
-
-                <tbody>
-
-                    {% for book in recent_books %}
-
-                    <tr>
-
-                        <td>{{ forloop.counter }}</td>
-
-                        <td>
-
-                            {% if book.cover_image %}
-
-                                <img src="{{ book.cover_image.url }}"
-                                     class="book-cover"
-                                     alt="{{ book.title }}">
-
-                            {% else %}
-
-                                <div class="no-cover">
-                                    <i class="fas fa-image"></i>
-                                </div>
-
-                            {% endif %}
-
-                        </td>
-
-                        <td>
-                            {{ book.title }}
-                        </td>
-
-                        <td>
-                            {{ book.language }}
-                        </td>
-
-                        <td>
-                            {{ book.pages }}
-                        </td>
-
-                        <td>
-                            <span class="status-badge">
-                                Published
-                            </span>
-                        </td>
-
-                    </tr>
-
-                    {% empty %}
-
-                    <tr>
-
-                        <td colspan="6" class="empty-message">
-
-                            <i class="fas fa-book-open me-2"></i>
-                            No books available yet.
-
-                        </td>
-
-                    </tr>
-
-                    {% endfor %}
-
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
-
-</div>
+    </script>
 
 </body>
 </html>
